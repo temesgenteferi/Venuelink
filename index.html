@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venuelink | One Platform. Every Connection.</title>
+  <meta name="description" content="Describe the event in plain words. Venuelink finds the spaces that fit your date, headcount, budget and style.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 88 56">
+      <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+      <circle cx="60" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="loader" aria-hidden="true"><div class="loader__rings"><span class="ring ring--l"></span><span class="ring ring--r"></span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="logo" aria-label="Venuelink home">
+    <svg class="logo__mark"><use href="#mark"/></svg>
+    <span class="logo__word">Venuelink<sup>™</sup></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="venues.html">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="#" class="nav__signin">Sign In</a>
+    <a href="organizers.html#start" class="btn btn--blue btn--sm">Describe Your Event</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" aria-label="Menu">
+  <nav>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="venues.html">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="organizers.html#start" class="btn btn--blue">Describe Your Event</a>
+    <a href="#" class="btn btn--ghost">Sign In</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-theme="dark">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="hero__rings" viewBox="0 0 880 560"><use href="#mark"/></svg>
+      <div class="lines"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
+    </div>
+    <div class="hero__inner wrap">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span>Event and Venue Booking</p>
+        <h1 class="display split">Describe the Event. <em>We'll Find the Room.</em></h1>
+        <p class="lede fade-up">Tell us the date, headcount, budget and style in plain words. Venuelink finds the spaces that fit and shows you why.</p>
+        <form class="composer fade-up" onsubmit="return false">
+          <label for="describe" class="composer__label">Describe Your Event</label>
+          <div class="composer__field">
+            <textarea id="describe" rows="2" aria-label="Describe your event"></textarea>
+            <div class="composer__typed" aria-hidden="true"><span class="typed"></span><span class="caret"></span></div>
+          </div>
+          <div class="composer__foot">
+            <div class="composer__status"><span class="mini-rings"><i></i><i></i></span><span class="status-text">Assist Is Ready</span></div>
+            <button class="btn btn--blue" type="button" id="findBtn">Find Rooms</button>
+          </div>
+        </form>
+      </div>
+      <div class="hero__match">
+        <article class="match-card" id="heroMatch">
+          <div class="match-card__lens"><img src="https://images.unsplash.com/photo-1763429338698-439aa108e7fb?auto=format&fit=crop&w=900&q=80" alt="Harbor Hall set for a dinner with warm lighting"></div>
+          <div class="match-card__body">
+            <div class="match-card__top">
+              <div><h3>Harbor Hall</h3><p class="muted">Waterfront District</p></div>
+              <div class="score"><span class="score__num">96%</span><span class="score__label">Match</span></div>
+            </div>
+            <p class="match-card__why">Matched to Your Date and Budget</p>
+            <ul class="reasons">
+              <li><span class="dot"></span>Open on 14 Nov 2026</li>
+              <li><span class="dot"></span>Seats 180, standing 240</li>
+              <li><span class="dot"></span>Within your budget</li>
+              <li><span class="dot"></span>Warm, modern interior</li>
+            </ul>
+            <div class="match-card__actions"><button class="btn btn--blue btn--sm">Send Request</button><button class="btn btn--ghost btn--sm">Compare</button></div>
+            <p class="match-card__note">Suggested by Assist. You decide.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" data-theme="light">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark"><span class="dot"></span>Why Venuelink</p>
+      <p class="fill-text">Booking a venue still means juggling listings, email threads and separate payment steps. Organizers lose track of availability. Venues lose bookings to slow replies. Venuelink starts from a plain description of the event and treats the match as the product.</p>
+    </div>
+  </section>
+
+  <!-- PINNED SCENE -->
+  <section class="scene" data-theme="light">
+    <div class="scene__pin">
+      <div class="scene__grid" aria-hidden="true"></div>
+      <h2 class="scene__title">The Right Room, <em>Found.</em></h2>
+      <figure class="fly fly--1"><img src="https://images.unsplash.com/photo-1769721143812-3cb8ae1ca8ed?auto=format&fit=crop&w=700&q=80" alt="Curved timber ceiling"></figure>
+      <figure class="fly fly--2 fly--lens"><img src="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=700&q=80" alt="Reception set inside a library"></figure>
+      <figure class="fly fly--3"><img src="https://images.unsplash.com/photo-1776090188612-a2dab458ce14?auto=format&fit=crop&w=700&q=80" alt="Sunlit warehouse event space"></figure>
+      <figure class="fly fly--4"><img src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=700&q=80" alt="Rooftop terrace at sunset"></figure>
+      <figure class="fly fly--5 fly--lens"><img src="https://images.unsplash.com/photo-1791498290289-4cc7283468da?auto=format&fit=crop&w=700&q=80" alt="Warm pendant lights in a dark hall"></figure>
+      <div class="fly fly--chip"><span class="dot"></span>Available 14 Nov 2026</div>
+      <div class="fly fly--chip2"><span class="dot dot--blue"></span>Seats 180</div>
+    </div>
+  </section>
+
+  <!-- EVENT ROLL -->
+  <section class="roll" data-theme="dark">
+    <div class="wrap roll__inner">
+      <h2 class="roll__title">
+        <span>A Room for Every</span>
+        <span class="roll__window" aria-live="polite">
+          <span class="roll__list">
+            <em>Launch</em><em>Gala</em><em>Workshop</em><em>Wedding</em><em>Conference</em><em>Dinner</em><em>Screening</em>
+            <em>Launch</em><em>Gala</em><em>Workshop</em><em>Wedding</em><em>Conference</em><em>Dinner</em><em>Screening</em>
+            <em>Offsite</em>
+          </span>
+        </span>
+      </h2>
+      <article class="mini-match" id="rollMatch">
+        <div class="mini-match__img"><img src="https://images.unsplash.com/photo-1784461617521-cb0bb15b9959?auto=format&fit=crop&w=600&q=80" alt="Timber studio with natural light"></div>
+        <div><p class="mini-match__label"><span class="dot"></span>Match Found</p><h3>Cedar Studio</h3><p class="muted">Offsite for 40, quiet breakout rooms, natural light</p></div>
+        <div class="score score--sm"><span class="score__num">94%</span><span class="score__label">Match</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLOW STRIP -->
+  <section class="section" data-theme="light">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>How It Works</p>
+          <h2 class="h2 split">One Request, <em>Many Rooms</em></h2>
+        </div>
+        <a href="how-it-works.html" class="link-arrow reveal">See the Full Flow</a>
+      </div>
+      <ol class="strip reveal-group">
+        <li class="strip__item"><span class="strip__n">01</span><h3>Describe</h3><p>Write what the event needs in plain words.</p></li>
+        <li class="strip__item"><span class="strip__n">02</span><h3>Match</h3><p>See the venues that fit, with the reasons.</p></li>
+        <li class="strip__item"><span class="strip__n">03</span><h3>Request</h3><p>Send requests that are already filled in.</p></li>
+        <li class="strip__item"><span class="strip__n">04</span><h3>Quote</h3><p>Drafted by Assist, approved by the venue.</p></li>
+        <li class="strip__item"><span class="strip__n">05</span><h3>Confirm</h3><p>Final only when both sides agree.</p></li>
+        <li class="strip__item"><span class="strip__n">06</span><h3>Host</h3><p>Everything for the night in one place.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TWO DOORS -->
+  <section class="section section--white" data-theme="light">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>Two Rings. One Match.</p>
+        <h2 class="h2 split">Built for Both <em>Sides of the Booking</em></h2>
+      </div>
+      <div class="doors reveal-group">
+        <a href="organizers.html" class="door">
+          <figure class="door__img"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Event team planning around a table"></figure>
+          <span class="door__label"><span class="dot"></span>For Organizers</span>
+          <h3>Fewer Emails. Clear Options.</h3>
+          <p>Describe the event once and compare the rooms that fit, each with the reasons it fits.</p>
+          <span class="link-arrow">Plan an Event</span>
+        </a>
+        <a href="for-venues.html" class="door">
+          <figure class="door__img"><img src="https://images.unsplash.com/photo-1768851142332-75f3d1b47452?auto=format&fit=crop&w=1200&q=80" alt="Banquet hall set for an event"></figure>
+          <span class="door__label"><span class="dot"></span>For Venues</span>
+          <h3>Requests That Already Fit.</h3>
+          <p>Receive inquiries filled in with the date, headcount and budget, and approve every quote yourself.</p>
+          <span class="link-arrow">List Your Venue</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSIST BAND -->
+  <section class="section section--dark" data-theme="dark">
+    <div class="wrap band">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Assist</p>
+        <h2 class="h2 split">AI Suggests, <em>People Decide</em></h2>
+        <p class="lede reveal">Assist searches, checks availability and drafts the first quote. Choosing the room and agreeing on terms stay with people.</p>
+        <a href="assist.html" class="link-arrow reveal">How Assist Works</a>
+      </div>
+      <div class="lock" aria-hidden="true">
+        <span class="lock__ring lock__ring--l"></span><span class="lock__ring lock__ring--r"></span>
+        <span class="lock__label lock__label--l">What the Organizer Needs</span><span class="lock__label lock__label--r">What the Venue Offers</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote" data-theme="light">
+    <div class="wrap">
+      <blockquote>
+        <p class="quote__text">“I wrote what the offsite needed in two lines. Every room that came back told me why it fit, and the final call was still mine.”</p>
+        <footer>
+          <span class="quote__avatar" style="background-image:url(https://images.unsplash.com/photo-1758876017801-f5a892ee460a?auto=format&fit=crop&w=200&q=60)"></span>
+          <span><b>Maya Reyes</b><small>Event Lead, Northlight Events</small></span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" data-theme="dark">
+    <svg class="cta__rings" viewBox="0 0 880 560" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="wrap cta__inner">
+      <h2 class="display split">Less Searching. <em>More Event.</em></h2>
+      <p class="lede">Describe the event and see the rooms that fit. Venues can list their spaces and start receiving requests that already fit.</p>
+      <div class="cta__buttons"><a href="organizers.html#start" class="btn btn--blue">Describe Your Event</a><a href="for-venues.html" class="btn btn--ghost">List Your Venue</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__tag">One Platform. <em>Every Connection.</em></p>
+      <div class="footer__cols">
+        <div><h4>Product</h4><a href="how-it-works.html">How It Works</a><a href="assist.html">Assist</a><a href="venues.html">Venues</a></div>
+        <div><h4>Join</h4><a href="organizers.html">For Organizers</a><a href="for-venues.html">For Venues</a><a href="#">Contact</a></div>
+        <div><h4>Follow</h4><a href="#">LinkedIn</a><a href="#">Instagram @venuelink</a></div>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true"><svg><use href="#mark"/></svg><span>Venuelink</span></div>
+    <div class="footer__base"><span>© 2026 Venuelink</span><span>venuelink.co</span><span><span class="dot"></span>All Systems Running</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

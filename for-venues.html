@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Venues | Venuelink</title>
+  <meta name="description" content="Receive requests that already fit your space. Assist drafts the first quote, and you approve it before it goes out.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 88 56">
+      <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+      <circle cx="60" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="loader" aria-hidden="true"><div class="loader__rings"><span class="ring ring--l"></span><span class="ring ring--r"></span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="logo" aria-label="Venuelink home">
+    <svg class="logo__mark"><use href="#mark"/></svg>
+    <span class="logo__word">Venuelink<sup>™</sup></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="venues.html">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html" aria-current="page">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="#" class="nav__signin">Sign In</a>
+    <a href="#list" class="btn btn--blue btn--sm">List Your Venue</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" aria-label="Menu">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="venues.html">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html" aria-current="page">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="#list" class="btn btn--blue">List Your Venue</a>
+    <a href="#" class="btn btn--ghost">Sign In</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero" data-theme="dark">
+    <svg class="page-hero__rings" viewBox="0 0 880 560" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="lines" aria-hidden="true"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
+    <div class="wrap page-hero__inner">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>For Venues</p>
+        <h1 class="display split">Fewer Cold Inquiries. <em>More Requests That Fit.</em></h1>
+      </div>
+      <div class="page-hero__aside">
+        <p class="lede">For hotels, halls, studios and outdoor spaces. Every request arrives filled in and qualified, and every quote waits for your approval.</p>
+        <a href="#list" class="btn btn--blue">List Your Venue</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" data-theme="light">
+    <div class="wrap">
+      <div class="media-row">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>Requests</p>
+          <h2 class="h2 split">Requests That <em>Already Fit</em></h2>
+          <p class="lede reveal">Each request comes with the date, headcount, budget and style already filled in, checked against your space and your calendar. Less back and forth, faster replies.</p>
+          <ul class="checks reveal-group">
+            <li>Matched to your capacity and open dates</li>
+            <li>Event details filled in before you open it</li>
+            <li>One thread per organizer</li>
+          </ul>
+        </div>
+        <figure class="media reveal" data-parallax>
+          <img src="https://images.unsplash.com/photo-1768851142332-75f3d1b47452?auto=format&fit=crop&w=1200&q=80" alt="Banquet hall prepared for guests">
+          <div class="inbox">
+            <div class="inbox__head"><span>Requests</span><span>Harbor Hall</span></div>
+            <div class="inbox__row is-new"><b>Product Launch</b><span class="inbox__fit"><span class="dot"></span>Fits Your Calendar</span><small>180 guests · 14 Nov 2026 · Northlight Events</small></div>
+            <div class="inbox__row"><b>Client Dinner</b><span class="inbox__fit"><span class="dot"></span>Fits Your Calendar</span><small>80 guests · 21 Nov 2026 · Clara Weiss</small></div>
+            <div class="inbox__row"><b>Winter Gala</b><span class="inbox__fit"><span class="dot dot--blue"></span>Date to Confirm</span><small>220 guests · 5 Dec 2026 · Helen Frost</small></div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="media-row media-row--flip">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>Quotes</p>
+          <h2 class="h2 split">Quotes Drafted <em>for You</em></h2>
+          <p class="lede reveal">Assist prepares the first quote from your own rates and rules. You review it, change what you like and approve it. Nothing reaches the organizer without your yes.</p>
+          <ul class="checks reveal-group">
+            <li>Built from your rate card and packages</li>
+            <li>Edit any line before you approve</li>
+            <li>Approve controls always in view</li>
+          </ul>
+        </div>
+        <figure class="media reveal" data-parallax>
+          <img src="https://images.unsplash.com/photo-1791498290289-4cc7283468da?auto=format&fit=crop&w=1200&q=80" alt="Warm pendant lights over a hall">
+          <div class="ui">
+            <p class="ui__label"><span class="dot"></span>Drafted by Assist</p>
+            <p class="ui__big" style="font-size:20px">Quote for Northlight Events</p>
+            <div class="ui__line"><span>Evening hire</span><span>$9,800</span></div>
+            <div class="ui__line"><span>Reception catering</span><span>$6,300</span></div>
+            <div class="ui__line ui__line--total"><span>Total</span><span>$16,100</span></div>
+            <p class="ui__wait">Waiting for your approval</p>
+            <div class="ui__row"><button class="btn btn--blue btn--sm">Approve and Send</button><button class="btn btn--ghost-dark btn--sm">Edit Quote</button></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--indigo" id="list" data-theme="dark">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Getting Started</p>
+          <h2 class="h2 split">List Once. <em>Stay in Charge.</em></h2>
+        </div>
+        <a href="#" class="btn btn--blue reveal">List Your Venue</a>
+      </div>
+      <ol class="steps4 reveal-group">
+        <li><span class="strip__n">01</span><h3>Add Your Spaces</h3><p>Rooms, capacities, layouts and photos, in the words you already use.</p></li>
+        <li><span class="strip__n">02</span><h3>Set Availability</h3><p>Connect your calendar. Open dates are shown to organizers as a promise.</p></li>
+        <li><span class="strip__n">03</span><h3>Receive Requests</h3><p>Only requests that fit your space, date and budget range.</p></li>
+        <li><span class="strip__n">04</span><h3>Approve Quotes</h3><p>Review the draft from Assist, adjust it and send it on your terms.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="quote" data-theme="light">
+    <div class="wrap">
+      <blockquote>
+        <p class="quote__text">“Requests arrive with everything we need to answer. We spend our time on the reply, not on the questions.”</p>
+        <footer>
+          <span class="quote__avatar" style="background-image:url(https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=60)"></span>
+          <span><b>Marcus Bell</b><small>Head of Venue Operations</small></span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="cta" data-theme="dark">
+    <svg class="cta__rings" viewBox="0 0 880 560" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="wrap cta__inner">
+      <h2 class="display split">Where Events Meet <em>the Right Room</em></h2>
+      <p class="lede">List your spaces and start receiving requests that already fit your rooms and your calendar.</p>
+      <div class="cta__buttons"><a href="#list" class="btn btn--blue">List Your Venue</a><a href="assist.html" class="btn btn--ghost">How Assist Works</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__tag">One Platform. <em>Every Connection.</em></p>
+      <div class="footer__cols">
+        <div><h4>Product</h4><a href="how-it-works.html">How It Works</a><a href="assist.html">Assist</a><a href="venues.html">Venues</a></div>
+        <div><h4>Join</h4><a href="organizers.html">For Organizers</a><a href="for-venues.html">For Venues</a><a href="#">Contact</a></div>
+        <div><h4>Follow</h4><a href="#">LinkedIn</a><a href="#">Instagram @venuelink</a></div>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true"><svg><use href="#mark"/></svg><span>Venuelink</span></div>
+    <div class="footer__base"><span>© 2026 Venuelink</span><span>venuelink.co</span><span><span class="dot"></span>All Systems Running</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venues | Venuelink</title>
+  <meta name="description" content="Boardrooms, halls, lofts and rooftops. Every Venuelink venue shows live availability and the reasons it fits your event.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 88 56">
+      <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+      <circle cx="60" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="6.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="loader" aria-hidden="true"><div class="loader__rings"><span class="ring ring--l"></span><span class="ring ring--r"></span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="logo" aria-label="Venuelink home">
+    <svg class="logo__mark"><use href="#mark"/></svg>
+    <span class="logo__word">Venuelink<sup>™</sup></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="venues.html" aria-current="page">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="#" class="nav__signin">Sign In</a>
+    <a href="organizers.html#start" class="btn btn--blue btn--sm">Describe Your Event</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" aria-label="Menu">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="venues.html" aria-current="page">Venues</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="organizers.html">For Organizers</a>
+    <a href="for-venues.html">For Venues</a>
+    <a href="assist.html">Assist</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="organizers.html#start" class="btn btn--blue">Describe Your Event</a>
+    <a href="#" class="btn btn--ghost">Sign In</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero" data-theme="dark">
+    <svg class="page-hero__rings" viewBox="0 0 880 560" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="lines" aria-hidden="true"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
+    <div class="wrap page-hero__inner">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Venues</p>
+        <h1 class="display split">A Room for Every <em>Event</em></h1>
+      </div>
+      <div class="page-hero__aside">
+        <p class="lede">From a twelve-seat boardroom to a hall for six hundred. Every venue shows live availability, and every match shows why it fits.</p>
+        <a href="#browse" class="btn btn--blue">Browse Venues</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE GRID -->
+  <section class="section" id="browse" data-theme="light">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>Open on 14 Nov 2026</p>
+          <h2 class="h2 split">Rooms Worth <em>a Closer Look</em></h2>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filter venues">
+          <button class="is-active" data-filter="all">All</button>
+          <button data-filter="studio">Studios</button>
+          <button data-filter="hall">Halls</button>
+          <button data-filter="loft">Lofts</button>
+          <button data-filter="outdoor">Outdoor</button>
+        </div>
+      </div>
+
+      <div class="vgrid reveal-group">
+        <article class="venue" data-type="hall">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1763429338698-439aa108e7fb?auto=format&fit=crop&w=900&q=75" alt="Harbor Hall dining setup"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Harbor Hall</h3><span class="venue__cap">Up to 240</span></div>
+            <p class="muted">Waterfront District</p>
+            <div class="venue__tags"><span class="tag tag--dark">Dinners</span><span class="tag tag--dark">Launches</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="studio">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1784461617521-cb0bb15b9959?auto=format&fit=crop&w=900&q=75" alt="Cedar Studio with curved timber wall"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Cedar Studio</h3><span class="venue__cap">Up to 60</span></div>
+            <p class="muted">Garden Quarter</p>
+            <div class="venue__tags"><span class="tag tag--dark">Offsites</span><span class="tag tag--dark">Workshops</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="loft">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1776090188437-e368bbb75d93?auto=format&fit=crop&w=900&q=75" alt="Mill Loft with brick columns"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Mill Loft</h3><span class="venue__cap">Up to 180</span></div>
+            <p class="muted">Old Mill District</p>
+            <div class="venue__tags"><span class="tag tag--dark">Screenings</span><span class="tag tag--dark">Pop-Ups</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="hall">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=900&q=75" alt="Library Rooms set for a reception"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Library Rooms</h3><span class="venue__cap">Up to 120</span></div>
+            <p class="muted">University Row</p>
+            <div class="venue__tags"><span class="tag tag--dark">Receptions</span><span class="tag tag--dark">Weddings</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="studio">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1769721143812-3cb8ae1ca8ed?auto=format&fit=crop&w=900&q=75" alt="The Arc Room timber ceiling"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>The Arc Room</h3><span class="venue__cap">Up to 80</span></div>
+            <p class="muted">Park Edge</p>
+            <div class="venue__tags"><span class="tag tag--dark">Talks</span><span class="tag tag--dark">Leadership Days</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="outdoor">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=900&q=75" alt="Skyline Terrace at sunset"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Skyline Terrace</h3><span class="venue__cap">Up to 150</span></div>
+            <p class="muted">Central District</p>
+            <div class="venue__tags"><span class="tag tag--dark">Receptions</span><span class="tag tag--dark">Summer Parties</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="loft">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1776090188612-a2dab458ce14?auto=format&fit=crop&w=900&q=75" alt="Foundry Warehouse with daylight"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Foundry Warehouse</h3><span class="venue__cap">Up to 400</span></div>
+            <p class="muted">Harbour Yards</p>
+            <div class="venue__tags"><span class="tag tag--dark">Brand Moments</span><span class="tag tag--dark">Exhibitions</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="hall">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1768851142332-75f3d1b47452?auto=format&fit=crop&w=900&q=75" alt="Grand Ballroom with round tables"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>The Grand Room</h3><span class="venue__cap">Up to 600</span></div>
+            <p class="muted">Old Town</p>
+            <div class="venue__tags"><span class="tag tag--dark">Galas</span><span class="tag tag--dark">Conferences</span></div>
+          </div>
+        </article>
+        <article class="venue" data-type="studio">
+          <div class="venue__img"><span class="venue__avail"><span class="dot"></span>Available</span><img src="https://images.unsplash.com/photo-1786325492030-0f073cc1b550?auto=format&fit=crop&w=900&q=75" alt="Concrete studio with a mezzanine"></div>
+          <div class="venue__body">
+            <div class="venue__top"><h3>Mezzanine Studio</h3><span class="venue__cap">Up to 90</span></div>
+            <p class="muted">Arts Quarter</p>
+            <div class="venue__tags"><span class="tag tag--dark">Shoots</span><span class="tag tag--dark">Workshops</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE TYPES STACK -->
+  <section class="stack" data-theme="light">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>Venue Types</p>
+        <h2 class="h2 split">Where Events Meet <em>the Right Room</em></h2>
+      </div>
+      <div class="stack__cards">
+        <article class="vcard">
+          <div class="vcard__text"><span class="vcard__n">01</span><h3>Boardrooms and Studios</h3><p>Quiet rooms for workshops, offsites and leadership days, with daylight and space to think.</p><span class="tag tag--dark">Up to 60 Guests</span></div>
+          <figure class="vcard__img"><img src="https://images.unsplash.com/photo-1784461617521-cb0bb15b9959?auto=format&fit=crop&w=1200&q=80" alt="Timber studio"></figure>
+        </article>
+        <article class="vcard">
+          <div class="vcard__text"><span class="vcard__n">02</span><h3>Halls and Ballrooms</h3><p>Dinners, galas and launches in rooms built for a crowd and an evening that runs late.</p><span class="tag tag--dark">Up to 600 Guests</span></div>
+          <figure class="vcard__img"><img src="https://images.unsplash.com/photo-1763429338698-439aa108e7fb?auto=format&fit=crop&w=1200&q=80" alt="Banquet hall"></figure>
+        </article>
+        <article class="vcard">
+          <div class="vcard__text"><span class="vcard__n">03</span><h3>Lofts and Warehouses</h3><p>Open floors for screenings, pop-ups and brand moments that need room to build.</p><span class="tag tag--dark">Up to 400 Guests</span></div>
+          <figure class="vcard__img"><img src="https://images.unsplash.com/photo-1776090188612-a2dab458ce14?auto=format&fit=crop&w=1200&q=80" alt="Warehouse space"></figure>
+        </article>
+        <article class="vcard">
+          <div class="vcard__text"><span class="vcard__n">04</span><h3>Rooftops and Gardens</h3><p>Receptions and summer parties under an open sky, with a plan for the weather.</p><span class="tag tag--dark">Up to 250 Guests</span></div>
+          <figure class="vcard__img"><img src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=1200&q=80" alt="Rooftop at sunset"></figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" data-theme="dark">
+    <svg class="cta__rings" viewBox="0 0 880 560" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="wrap cta__inner">
+      <h2 class="display split">One Request, <em>Many Rooms</em></h2>
+      <p class="lede">Skip the browsing. Describe the event once and let the rooms that fit come to you.</p>
+      <div class="cta__buttons"><a href="organizers.html#start" class="btn btn--blue">Describe Your Event</a><a href="for-venues.html" class="btn btn--ghost">List Your Venue</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__tag">One Platform. <em>Every Connection.</em></p>
+      <div class="footer__cols">
+        <div><h4>Product</h4><a href="how-it-works.html">How It Works</a><a href="assist.html">Assist</a><a href="venues.html">Venues</a></div>
+        <div><h4>Join</h4><a href="organizers.html">For Organizers</a><a href="for-venues.html">For Venues</a><a href="#">Contact</a></div>
+        <div><h4>Follow</h4><a href="#">LinkedIn</a><a href="#">Instagram @venuelink</a></div>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true"><svg><use href="#mark"/></svg><span>Venuelink</span></div>
+    <div class="footer__base"><span>© 2026 Venuelink</span><span>venuelink.co</span><span><span class="dot"></span>All Systems Running</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
