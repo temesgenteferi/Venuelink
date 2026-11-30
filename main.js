@@ -4,6 +4,8 @@
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  // Always start at the top so the intro and the hero scroll line up.
+  if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
 
   /* ---------- Split helpers ---------- */
   function splitWords(el) {
@@ -82,10 +84,30 @@
   setupMenu();
   setupFilters();
 
+  /* ---------- Home hero geometry ---------- */
+  // The frame the full-bleed photo shrinks into, as clip-path insets in px.
+  const heroFrame = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || Math.max(16, w * 0.04);
+    if (w <= 640) {
+      const top = h * 0.13, height = h * 0.34;
+      return `inset(${top}px ${g}px ${h - top - height}px ${g}px round 14px)`;
+    }
+    const fw = Math.min(w * 0.36, 620), fh = Math.min(h * 0.46, fw * 0.78);
+    const top = (h - fh) / 2;
+    return `inset(${top}px ${w - g - fw}px ${h - top - fh}px ${g}px round 16px)`;
+  };
+
   /* ---------- No GSAP / reduced motion fallback ---------- */
   if (!hasGsap || reduce) {
     document.documentElement.classList.add('no-js');
     $('.loader')?.remove();
+    if ($('.xhero')) {
+      // Show the end state of the hero without motion.
+      $('.xhero').style.height = '100vh';
+      $('.xhero__media').style.clipPath = heroFrame();
+      $('.xhero__head').style.opacity = '0';
+    }
     fills.forEach(f => f.words.forEach(w => w.classList.add('is-on')));
     $$('.step').forEach(s => s.classList.add('is-active'));
     typePrompt();
@@ -105,7 +127,7 @@
 
   /* ---------- Page transitions ---------- */
   const loader = $('.loader');
-  const isHome = !!$('.hero');
+  const isHome = !!$('.xhero');
   const firstVisit = (() => { try { const seen = sessionStorage.getItem('vl-intro'); sessionStorage.setItem('vl-intro', '1'); return !seen; } catch (e) { return true; } })();
 
   $$('a[href]').forEach(a => {
@@ -133,12 +155,12 @@
   window.addEventListener('pageshow', e => { if (e.persisted) gsap.set(loader, { display: 'none' }); });
 
   /* ---------- Intro ---------- */
-  const heroSplit = splits.find(s => s.el.closest('.hero, .page-hero'));
-  const heroScope = $('.hero') || $('.page-hero');
+  const heroSplit = splits.find(s => s.el.closest('.xhero, .page-hero'));
+  const heroScope = $('.xhero__head') || $('.page-hero');
   if (heroSplit) gsap.set(heroSplit.words, { yPercent: 110 });
   if (heroScope) gsap.set($$('.fade-up, .eyebrow, .page-hero__aside', heroScope), { opacity: 0, y: 24 });
-  if (heroMatch) gsap.set(heroMatch, { opacity: 0, y: 60, rotate: 3 });
-  gsap.set('.hero .line, .page-hero .line', { scaleX: 0 });
+  gsap.set('.xhero .line, .page-hero .line', { scaleX: 0 });
+  if ($('.xhero')) gsap.set('.xhero__img--a', { scale: 1.25 });
 
   const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   let t0;
@@ -161,14 +183,38 @@
   if (heroScope) intro.to($$('.eyebrow', heroScope), { opacity: 1, y: 0, duration: 1 }, t0);
   if (heroSplit) intro.to(heroSplit.words, { yPercent: 0, duration: 1.3, stagger: .06 }, t0);
   if (heroScope) intro.to($$('.fade-up, .page-hero__aside', heroScope), { opacity: 1, y: 0, duration: 1.2, stagger: .12 }, t0 + .4);
-  if (heroMatch) intro.to(heroMatch, { opacity: 1, y: 0, rotate: 0, duration: 1.6 }, t0 + .5);
-  intro.to('.hero .line, .page-hero .line', { scaleX: 1, duration: 2, stagger: .15, ease: 'expo.inOut' }, t0 + .2);
-  if (composer) intro.add(typePrompt, t0 + 1);
+  intro.to('.xhero .line, .page-hero .line', { scaleX: 1, duration: 2, stagger: .15, ease: 'expo.inOut' }, t0 + .2);
+  if ($('.xhero')) intro.to('.xhero__img--a', { scale: 1.1, duration: 2.4, ease: 'expo.out' }, t0 - .4);
 
-  // Hero parallax
-  if ($('.hero')) {
-    gsap.to('.hero__rings', { yPercent: -30, rotate: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__inner', { y: -80, opacity: .3, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  /* ---------- Home hero: shrink into a frame ---------- */
+  if ($('.xhero')) {
+    gsap.set('.xhero__copy', { autoAlpha: 0, y: 40 });
+    const hero = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.xhero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+    });
+    hero
+      .fromTo('.xhero__media', { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: () => heroFrame(), duration: 1, ease: 'power2.inOut' }, 0)
+      .to('.xhero__img--a', { scale: 1, duration: 1 }, 0)
+      .to('.xhero__head', { y: () => -window.innerHeight * .62, duration: 1.25 }, 0)
+      .to('.xhero__head', { opacity: 0, duration: .35 }, .9)
+      .to('.hero__scroll', { opacity: 0, duration: .15 }, 0)
+      .to('.xhero .lines', { opacity: 0, duration: .4 }, .2)
+      .to('.xhero__shade', { opacity: .35, duration: 1 }, 0)
+      .to('.xhero__copy', { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, .75)
+      .to('.xhero__img--b', { opacity: 1, duration: .45 }, 1.3)
+      .fromTo('.xhero__img--b', { scale: 1.12 }, { scale: 1, duration: .9 }, 1.3)
+      .to({}, { duration: .35 });
+  }
+
+  /* ---------- Demo: type the brief when it scrolls in ---------- */
+  if (composer && heroMatch) {
+    gsap.set(heroMatch, { opacity: 0, y: 60, rotate: 3 });
+    ScrollTrigger.create({
+      trigger: '.demo', start: 'top 55%', once: true,
+      onEnter: () => { gsap.to(heroMatch, { opacity: .35, y: 10, rotate: 0, duration: 1.2, ease: 'expo.out' }); typePrompt(); }
+    });
+    gsap.to('.demo .hero__rings', { yPercent: -20, rotate: 8, ease: 'none', scrollTrigger: { trigger: '.demo', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   if ($('.page-hero')) {
     gsap.to('.page-hero__rings', { yPercent: -25, rotate: 6, ease: 'none', scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -288,19 +334,11 @@
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
-  /* ---------- Nav theme + hide on scroll ---------- */
+  /* ---------- Nav: full bar at the top, collapsed bar once scrolled ---------- */
   function setupNav() {
     const nav = $('#nav');
     if (!nav) return;
-    const sections = $$('[data-theme]');
-    let last = 0;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const current = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= 48 && r.bottom > 48; });
-      nav.classList.toggle('is-light', current?.dataset.theme === 'light');
-      nav.classList.toggle('is-hidden', y > last && y > 400 && !document.body.classList.contains('menu-open'));
-      last = y;
-    };
+    const onScroll = () => nav.classList.toggle('is-collapsed', window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

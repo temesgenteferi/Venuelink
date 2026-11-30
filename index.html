@@ -27,7 +27,7 @@
 
 <header class="nav" id="nav">
   <a href="index.html" class="logo" aria-label="Venuelink home">
-    <svg class="logo__mark"><use href="#mark"/></svg>
+    <span class="logo__tile"><svg class="logo__mark"><use href="#mark"/></svg></span>
     <span class="logo__word">Venuelink<sup>™</sup></span>
   </a>
   <nav class="nav__links" aria-label="Main">
@@ -61,18 +61,42 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero" data-theme="dark">
-    <div class="hero__bg" aria-hidden="true">
-      <svg class="hero__rings" viewBox="0 0 880 560"><use href="#mark"/></svg>
-      <div class="lines"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
+  <!-- HERO: full-bleed photo that shrinks into a frame on scroll -->
+  <section class="xhero" data-theme="dark">
+    <div class="xhero__pin">
+      <div class="xhero__media">
+        <img class="xhero__img xhero__img--a" src="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=2400&q=80" alt="Reception room set for an evening event, warm light">
+        <img class="xhero__img xhero__img--b" src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=1600&q=80" alt="Rooftop terrace at sunset">
+        <div class="xhero__shade" aria-hidden="true"></div>
+        <div class="lines" aria-hidden="true"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
+        <div class="wrap xhero__head">
+          <p class="eyebrow"><span class="dot"></span>Event and Venue Booking</p>
+          <h1 class="xhero__title split">One Platform. <em>Every Connection.</em></h1>
+        </div>
+      </div>
+
+      <div class="xhero__copy">
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>Why Venuelink</p>
+        <p class="xhero__statement">Booking a venue still means juggling listings, email threads and separate payment steps. Venuelink starts from a plain description of the event and treats the match as the product.</p>
+        <div class="xhero__actions">
+          <a href="organizers.html#start" class="btn btn--blue">Describe Your Event</a>
+          <a href="how-it-works.html" class="link-arrow">See How It Works</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
     </div>
+  </section>
+
+  <!-- DEMO: describe and match -->
+  <section class="demo" data-theme="dark">
+    <div class="hero__bg" aria-hidden="true"><svg class="hero__rings" viewBox="0 0 880 560"><use href="#mark"/></svg></div>
     <div class="hero__inner wrap">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="dot"></span>Event and Venue Booking</p>
-        <h1 class="display split">Describe the Event. <em>We'll Find the Room.</em></h1>
-        <p class="lede fade-up">Tell us the date, headcount, budget and style in plain words. Venuelink finds the spaces that fit and shows you why.</p>
-        <form class="composer fade-up" onsubmit="return false">
+        <p class="eyebrow"><span class="dot"></span>Assist</p>
+        <h2 class="h2 split">Describe the Event. <em>We'll Find the Room.</em></h2>
+        <p class="lede reveal">Tell us the date, headcount, budget and style in plain words. Venuelink finds the spaces that fit and shows you why.</p>
+        <form class="composer reveal" onsubmit="return false">
           <label for="describe" class="composer__label">Describe Your Event</label>
           <div class="composer__field">
             <textarea id="describe" rows="2" aria-label="Describe your event"></textarea>
@@ -104,15 +128,6 @@
           </div>
         </article>
       </div>
-    </div>
-    <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="manifesto" data-theme="light">
-    <div class="wrap">
-      <p class="eyebrow eyebrow--dark"><span class="dot"></span>Why Venuelink</p>
-      <p class="fill-text">Booking a venue still means juggling listings, email threads and separate payment steps. Organizers lose track of availability. Venues lose bookings to slow replies. Venuelink starts from a plain description of the event and treats the match as the product.</p>
     </div>
   </section>
 
