@@ -83,6 +83,44 @@
   setupNav();
   setupMenu();
   setupFilters();
+  setupStartForm();
+
+  /* ---------- Start form: sends the brief by email through Web3Forms ---------- */
+  function setupStartForm() {
+    const form = $('#startForm');
+    if (!form) return;
+    const status = form.querySelector('.start-form__status');
+    const btn = form.querySelector('button[type="submit"]');
+    const idle = status.textContent;
+    const say = (text, kind) => { status.textContent = text; status.classList.toggle('is-ok', kind === 'ok'); status.classList.toggle('is-error', kind === 'error'); };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll('[required]')];
+      fields.forEach(f => f.removeAttribute('aria-invalid'));
+      const bad = fields.filter(f => !f.value.trim() || !f.checkValidity());
+      if (bad.length) {
+        bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
+        bad[0].focus();
+        return say(bad[0].type === 'email' && bad[0].value ? 'Please check the email address.' : 'Please fill in the event, your name and email.', 'error');
+      }
+      if (form.access_key.value.startsWith('YOUR_')) return say('The form is not connected yet. Add the Web3Forms key.', 'error');
+
+      form.classList.add('is-sending'); btn.disabled = true; say('Sending your brief…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+        form.reset();
+        say('Brief sent. We will reply by email soon.', 'ok');
+      } catch (err) {
+        say('Something went wrong. Please try again in a moment.', 'error');
+      } finally {
+        form.classList.remove('is-sending'); btn.disabled = false;
+      }
+    });
+    form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); if (status.classList.contains('is-error')) say(idle); });
+  }
 
   /* ---------- Home hero geometry ---------- */
   // The frame the full-bleed photo shrinks into, as clip-path insets in px.

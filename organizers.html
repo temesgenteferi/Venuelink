@@ -164,12 +164,26 @@
     <div class="wrap cta__inner">
       <h2 class="display split">Describe the Event. <em>We'll Find the Room.</em></h2>
       <p class="lede">A few lines is enough. You will see the rooms that fit, with the reasons, before you commit to anything.</p>
-      <form class="start-form" onsubmit="return false">
+      <form class="start-form" id="startForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="e9225696-3731-455c-83de-06c09a0db605">
+        <input type="hidden" name="subject" value="New event brief from venuelink site">
+        <input type="hidden" name="from_name" value="Venuelink Website">
+        <input type="checkbox" name="botcheck" class="start-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="brief" class="composer__label">Describe Your Event</label>
-        <textarea id="brief" rows="3" placeholder="For example: a product launch for 180 guests on 14 Nov 2026, warm and modern, under $20,000."></textarea>
+        <textarea id="brief" name="brief" rows="3" required placeholder="For example: a product launch for 180 guests on 14 Nov 2026, warm and modern, under $20,000."></textarea>
+        <div class="start-form__row">
+          <div class="start-form__field">
+            <label for="name" class="composer__label">Your Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Maya Reyes">
+          </div>
+          <div class="start-form__field">
+            <label for="email" class="composer__label">Work Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="maya@northlight.events">
+          </div>
+        </div>
         <div class="start-form__foot">
-          <span class="muted">Suggested by Assist. You decide.</span>
-          <button class="btn btn--blue" type="submit">Find Rooms</button>
+          <span class="muted start-form__status" role="status" aria-live="polite">Goes straight to the Venuelink team.</span>
+          <button class="btn btn--blue" type="submit">Send Brief</button>
         </div>
       </form>
     </div>
@@ -182,7 +196,7 @@
       <p class="footer__tag">One Platform. <em>Every Connection.</em></p>
       <div class="footer__cols">
         <div><h4>Product</h4><a href="how-it-works.html">How It Works</a><a href="assist.html">Assist</a><a href="venues.html">Venues</a></div>
-        <div><h4>Join</h4><a href="organizers.html">For Organizers</a><a href="for-venues.html">For Venues</a><a href="#">Contact</a></div>
+        <div><h4>Join</h4><a href="organizers.html">For Organizers</a><a href="for-venues.html">For Venues</a><a href="organizers.html#start">Contact</a></div>
         <div><h4>Follow</h4><a href="#">LinkedIn</a><a href="#">Instagram @venuelink</a></div>
       </div>
     </div>
