@@ -65,8 +65,14 @@
   <section class="xhero" data-theme="dark">
     <div class="xhero__pin">
       <div class="xhero__media">
-        <img class="xhero__img xhero__img--a" src="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=2400&q=80" alt="Reception room set for an evening event, warm light">
-        <img class="xhero__img xhero__img--b" src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=1600&q=80" alt="Rooftop terrace at sunset">
+        <img class="xhero__img xhero__img--a" fetchpriority="high" decoding="async"
+          src="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=1600&q=75"
+          srcset="https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=1600&q=75 1600w, https://images.unsplash.com/photo-1761120789207-c08a10afb864?auto=format&fit=crop&w=2400&q=75 2400w"
+          sizes="100vw" alt="Reception room set for an evening event, warm light">
+        <img class="xhero__img xhero__img--b" decoding="async"
+          src="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=1200&q=75"
+          srcset="https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1760454477181-4d2d1f7e30ce?auto=format&fit=crop&w=1200&q=75 1200w"
+          sizes="(max-width: 640px) 100vw, 620px" alt="Rooftop terrace at sunset">
         <div class="xhero__shade" aria-hidden="true"></div>
         <div class="lines" aria-hidden="true"><span class="line line--blue"></span><span class="line line--indigo"></span><span class="line line--green"></span></div>
         <div class="wrap xhero__head">

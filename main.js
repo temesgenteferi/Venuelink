@@ -124,17 +124,34 @@
 
   /* ---------- Home hero geometry ---------- */
   // The frame the full-bleed photo shrinks into, as clip-path insets in px.
-  const heroFrame = () => {
+  const heroRect = () => {
     const w = window.innerWidth, h = window.innerHeight;
     const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || Math.max(16, w * 0.04);
     if (w <= 640) {
-      const top = h * 0.13, height = h * 0.34;
-      return `inset(${top}px ${g}px ${h - top - height}px ${g}px round 14px)`;
+      // Fit between the nav and the copy, so short phones never overlap.
+      const copy = $('.xhero__copy');
+      const copyTop = copy ? h - h * 0.07 - copy.offsetHeight : h * 0.5;
+      const top = Math.max(84, h * 0.12);
+      const height = Math.max(120, Math.min(h * 0.34, copyTop - 24 - top));
+      return { left: g, top, width: w - 2 * g, height, r: 14, w, h };
     }
-    const fw = Math.min(w * 0.36, 620), fh = Math.min(h * 0.46, fw * 0.78);
-    const top = (h - fh) / 2;
-    return `inset(${top}px ${w - g - fw}px ${h - top - fh}px ${g}px round 16px)`;
+    const copyW = $('.xhero__copy')?.offsetWidth || w * 0.54;
+    const fw = Math.min(w * 0.36, 620, w - 2 * g - copyW - 56), fh = Math.min(h * 0.46, fw * 0.78);
+    return { left: g, top: (h - fh) / 2, width: fw, height: fh, r: 16, w, h };
   };
+  const heroFrame = () => {
+    const f = heroRect();
+    return `inset(${f.top}px ${f.w - f.left - f.width}px ${f.h - f.top - f.height}px ${f.left}px round ${f.r}px)`;
+  };
+  // The second photo only ever shows inside the frame, so size it to the frame and its subject stays in view.
+  const placeHeroB = () => {
+    const b = $('.xhero__img--b'); if (!b) return;
+    const f = heroRect();
+    b.style.inset = 'auto';
+    Object.assign(b.style, { left: f.left + 'px', top: f.top + 'px', width: f.width + 'px', height: f.height + 'px' });
+  };
+  placeHeroB();
+  window.addEventListener('resize', placeHeroB);
 
   /* ---------- No GSAP / reduced motion fallback ---------- */
   if (!hasGsap || reduce) {
@@ -234,12 +251,13 @@
     hero
       .fromTo('.xhero__media', { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: () => heroFrame(), duration: 1, ease: 'power2.inOut' }, 0)
       .to('.xhero__img--a', { scale: 1, duration: 1 }, 0)
-      .to('.xhero__head', { y: () => -window.innerHeight * .62, duration: 1.25 }, 0)
-      .to('.xhero__head', { opacity: 0, duration: .35 }, .9)
+      // The headline leaves while the photo is still large, so no cut-off words end up inside the frame.
+      .to('.xhero__head', { y: () => -window.innerHeight * .16, duration: .45 }, 0)
+      .to('.xhero__head', { opacity: 0, duration: .3 }, .08)
       .to('.hero__scroll', { opacity: 0, duration: .15 }, 0)
       .to('.xhero .lines', { opacity: 0, duration: .4 }, .2)
       .to('.xhero__shade', { opacity: .35, duration: 1 }, 0)
-      .to('.xhero__copy', { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, .75)
+      .to('.xhero__copy', { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, .6)
       .to('.xhero__img--b', { opacity: 1, duration: .45 }, 1.3)
       .fromTo('.xhero__img--b', { scale: 1.12 }, { scale: 1, duration: .9 }, 1.3)
       .to({}, { duration: .35 });
