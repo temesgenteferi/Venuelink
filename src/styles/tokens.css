@@ -27,6 +27,7 @@
   --info-bg: #e8effe;
   --info-ink: #1f55b8;
   --focus: #2369e1;
+  --error: #c4372c;
   --shadow-float: 0 12px 32px rgba(6, 8, 30, 0.12);
 }
 
@@ -46,6 +47,7 @@
   --info-bg: #1b2350;
   --info-ink: #a8c6fe;
   --focus: #7fadfd;
+  --error: #ff8a8a;
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
@@ -66,6 +68,7 @@
   --info-bg: #2a2160;
   --info-ink: #b9cffe;
   --focus: #7fadfd;
+  --error: #ff8a8a;
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 

@@ -7,7 +7,7 @@ import { Section } from "@/components/sections/Section";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { AssistChip } from "@/components/ui/AssistChip";
 import { Button } from "@/components/ui/Button";
-import { ExampleRequest } from "@/components/ui/ExampleRequest";
+import { EventBriefForm } from "@/components/ui/EventBriefForm";
 import { assistDoes, assistNever } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -28,7 +28,7 @@ export default function AssistPage() {
         moment={<AssistChip float title="Removed The Glasshouse" meta="Seats 90, your list is 180" />}
       >
         <Button href="#describe" variant="light">
-          See an Example
+          Describe Your Event
         </Button>
         <Button href="/how-it-works" variant="subtle">
           How It Works
@@ -40,15 +40,16 @@ export default function AssistPage() {
           <div className={styles.copy}>
             <SectionHead id="describe-title" label="Describe" lead="Write It the Way You" accent="Would Say It" />
             <p className={styles.body}>
-              No forms to fill. Tell Assist about the event in a few sentences and it picks out the date, guest count, budget and
-              style, then shows you what it understood so you can correct it.
+              A few lines is enough. Tell us the date, the guest count, a rough budget and the feel you want, and the Venuelink team
+              will reply by email with rooms that fit.
             </p>
-            <p className={styles.note}>Requests open soon. This is an example of how a request reads.</p>
+            <ul className={styles.helps}>
+              <li>Your date, and how firm it is</li>
+              <li>Guests, seated or standing</li>
+              <li>A budget range and the feel you want</li>
+            </ul>
           </div>
-          <div className={styles.demo}>
-            <ExampleRequest />
-            <AssistChip float title="Understood 4 Details" meta="Launch · 180 seated · 14 Nov 2026 · daylight" className={styles.chip} />
-          </div>
+          <EventBriefForm className={styles.form} />
         </div>
       </Section>
 

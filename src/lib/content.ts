@@ -46,6 +46,7 @@ export const footerLinks: { heading: string; links: NavItem[] }[] = [
     links: [
       { label: "Find a Venue", href: "/venues" },
       { label: "For Venues", href: "/for-venues" },
+      { label: "Contact", href: "/assist#describe" },
     ],
   },
 ];

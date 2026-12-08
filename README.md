@@ -32,4 +32,4 @@ Then open http://localhost:3000.
 ## Placeholders
 
 - Venue listings, people and quotes are sample content for layout. Replace them before launch.
-- The event brief form from the earlier static site is not rebuilt here yet.
+- The event brief form on Assist (`/assist#describe`) sends to the team inbox through Web3Forms. Settings are in `src/lib/forms.ts`.
