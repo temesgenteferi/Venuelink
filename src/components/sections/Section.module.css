@@ -1,0 +1,3 @@
+.section { padding-block: var(--section-y); }
+.band { padding-block: var(--band-y); }
+.flushTop { padding-top: 0; }

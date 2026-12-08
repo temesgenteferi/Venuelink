@@ -1,0 +1,84 @@
+.section { padding-block: var(--section-y); }
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  max-width: 760px;
+  margin-bottom: var(--space-56);
+}
+
+/* Photo frame with the product panel laid over the quiet side of the picture. */
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 640px;
+  padding: var(--space-56);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.photo { object-fit: cover; object-position: 80% 30%; }
+
+.panel {
+  position: relative;
+  width: min(640px, 100%);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.panelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+
+.panelHead > div { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 12px; color: var(--ink-muted); }
+.panelTitle { font-size: 20px; line-height: 1.2; }
+
+.assist {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: none;
+  padding: calc(6px + var(--optical-shift)) 12px calc(6px - var(--optical-shift));
+  border-radius: var(--radius-pill);
+  background: var(--night-ink);
+  color: var(--off-white);
+  font-size: 12px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: translateY(calc(-1 * var(--optical-shift)));
+}
+
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { padding: var(--space-12) var(--space-8) var(--space-8) 0; font-weight: 400; font-size: 12px; color: var(--ink-muted); text-align: left; }
+.table td { padding: var(--space-12) var(--space-8) var(--space-12) 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.table td:last-child, .table th:last-child { padding-right: 0; text-align: right; }
+
+.venue { display: block; }
+.sub { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-muted); }
+.why { color: var(--ink-body); }
+
+
+@media (max-width: 900px) {
+  .frame { min-height: 0; padding: 260px var(--space-12) var(--space-12); align-items: flex-end; }
+  .photo { object-position: 75% 0; }
+  .why { display: none; }
+  .table th:nth-child(2) { display: none; }
+}

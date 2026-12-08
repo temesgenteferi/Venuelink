@@ -1,0 +1,36 @@
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-56) var(--gutter);
+  align-items: center;
+}
+
+.copy {
+  grid-column: 1 / span 5;
+}
+
+/* SectionHead spans 12 columns of its own grid; inside this column it should stack. */
+.copy > div { display: flex; flex-direction: column; margin-bottom: var(--space-24); }
+
+.body { font-size: 17px; line-height: 1.6; color: var(--ink-body); text-wrap: pretty; }
+.note { margin-top: var(--space-16); font-size: 13px; color: var(--ink-muted); }
+
+.demo {
+  grid-column: 7 / span 6;
+  position: relative;
+  padding: var(--space-32) var(--space-32) var(--space-72);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}
+
+.chip {
+  position: absolute;
+  right: var(--space-32);
+  bottom: calc(-1 * var(--space-24));
+}
+
+@media (max-width: 900px) {
+  .copy, .demo { grid-column: 1 / -1; }
+  .demo { padding: var(--space-24); }
+  .chip { position: static; margin-top: var(--space-16); }
+}

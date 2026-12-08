@@ -1,0 +1,109 @@
+/* Venuelink design tokens. Source of truth: Venuelink Design System (tokens.json).
+   Light is the default; set data-theme="dark" on any section to switch it. */
+:root,
+[data-theme="light"] {
+  --night-ink: #06081e;
+  --deep-indigo: #1f1139;
+  --off-white: #f9f9f9;
+  --white: #ffffff;
+  --electric-blue: #337dfc;
+  --signal-green: #1ef38d;
+  --action-blue: #2369e1;
+  --action-blue-press: #1c57c2;
+
+  --surface: #f9f9f9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef0f4;
+  --ink: #06081e;
+  --ink-body: #33364a;
+  --ink-muted: #4a4e63;
+  --line: #dcdde3;
+  --line-strong: #8a8ea3;
+  --accent-text: #337dfc;
+  --action: #2369e1;
+  --action-ink: #ffffff;
+  --link: #2369e1;
+  --signal: #1ef38d;
+  --info-bg: #e8effe;
+  --info-ink: #1f55b8;
+  --focus: #2369e1;
+  --shadow-float: 0 12px 32px rgba(6, 8, 30, 0.12);
+}
+
+[data-theme="dark"] {
+  --surface: #06081e;
+  --surface-raised: #1f1139;
+  --surface-sunken: #0d0f2b;
+  --ink: #f9f9f9;
+  --ink-body: #d6d7de;
+  --ink-muted: #a9abb8;
+  --line: #2a2c47;
+  --line-strong: #5d6080;
+  --accent-text: #337dfc;
+  --action: #337dfc;
+  --action-ink: #06081e;
+  --link: #7fadfd;
+  --info-bg: #1b2350;
+  --info-ink: #a8c6fe;
+  --focus: #7fadfd;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="indigo"] {
+  /* Story bands: dark theme on Deep Indigo */
+  --surface: #1f1139;
+  --surface-raised: #06081e;
+  --surface-sunken: #170c2b;
+  --ink: #f9f9f9;
+  --ink-body: #d6d7de;
+  --ink-muted: #b1abc2;
+  --line: #36284f;
+  --line-strong: #6a5f86;
+  --accent-text: #337dfc;
+  --action: #337dfc;
+  --action-ink: #06081e;
+  --link: #7fadfd;
+  --info-bg: #2a2160;
+  --info-ink: #b9cffe;
+  --focus: #7fadfd;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-56: 56px;
+  --space-72: 72px;
+  --space-120: 120px;
+  --space-140: 140px;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  --content-max: 1328px;
+  --gutter: var(--space-24);
+  --page-margin: var(--space-56);
+  --breakout: 40px;
+  --wide-inset: var(--space-24);
+  --section-y: var(--space-140);
+  --band-y: var(--space-120);
+
+  /* Fluent places caps 0.08em above the line-box centre (ascent .78, cap .72, descent .22). */
+  --optical-shift: 0.08em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-margin: var(--space-24);
+    --wide-inset: var(--space-12);
+    --section-y: 96px;
+    --band-y: 88px;
+  }
+}

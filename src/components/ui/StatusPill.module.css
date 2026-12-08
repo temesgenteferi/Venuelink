@@ -1,0 +1,26 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: calc(6px + var(--optical-shift)) 12px calc(6px - var(--optical-shift));
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.info { background: var(--info-bg); color: var(--info-ink); }
+
+.confirmed { background: var(--ink); color: var(--surface); }
+.confirmed::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: translateY(calc(-1 * var(--optical-shift)));
+}
+
+.waiting { border-color: var(--line-strong); color: var(--ink-body); }
+.tag { border-color: var(--line-strong); color: var(--ink); }

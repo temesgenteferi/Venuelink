@@ -1,0 +1,18 @@
+.headline {
+  font-weight: 300;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-text);
+  /* Italic overhang: keep the last glyph from touching the next word or edge. */
+  padding-inline-end: 0.04em;
+}
+
+.display-xl { font-size: clamp(48px, 6.2vw, 80px); line-height: 1; letter-spacing: -0.02em; }
+.display-l { font-size: clamp(42px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.02em; }
+.heading-1 { font-size: clamp(36px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.015em; }
+.heading-2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.08; letter-spacing: -0.01em; }
