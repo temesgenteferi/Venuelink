@@ -11,5 +11,8 @@
     "html_handling": "auto-trailing-slash",
     // Unknown addresses get the site's 404 page with a 404 status.
     "not_found_handling": "404-page"
-  }
+  },
+  // Needed by `wrangler preview`, which Cloudflare runs for branches other than main.
+  // Empty on purpose: previews use the same assets and settings as above.
+  "previews": {}
 }
