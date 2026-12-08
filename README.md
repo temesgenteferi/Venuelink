@@ -36,12 +36,12 @@ Then open http://localhost:3000.
 
 ## Deploy (Cloudflare)
 
-The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and Cloudflare serves those files. There is no server.
+The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and the `venuelink` Worker serves those files (see `wrangler.jsonc`). There is no server.
 
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run build` |
-| Output directory | `out` |
+| Deploy command | `npx wrangler deploy` |
 | Node version | 20 or newer |
 
 - `public/_redirects` sends the old `/organizers` page to `/venues`. Cloudflare reads it from `out/`.
