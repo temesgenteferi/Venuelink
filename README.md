@@ -33,3 +33,16 @@ Then open http://localhost:3000.
 
 - Venue listings, people and quotes are sample content for layout. Replace them before launch.
 - The event brief form on Assist (`/assist#describe`) sends to the team inbox through Web3Forms. Settings are in `src/lib/forms.ts`.
+
+## Deploy (Cloudflare)
+
+The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and Cloudflare serves those files. There is no server.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `out` |
+| Node version | 20 or newer |
+
+- `public/_redirects` sends the old `/organizers` page to `/venues`. Cloudflare reads it from `out/`.
+- Images are served as they are, so keep photos in `public/images` sized for the web (about 1200px wide, WebP).

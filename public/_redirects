@@ -1,0 +1,3 @@
+# Cloudflare redirects. For Organizers now lives on the merged Find a Venue page.
+/organizers /venues 301
+/organizers.html /venues 301
