@@ -1,0 +1,27 @@
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-24) var(--gutter);
+  align-items: end;
+  margin-bottom: var(--space-56);
+}
+
+.titleCol {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.intro {
+  grid-column: 8 / span 5;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .titleCol, .intro { grid-column: 1 / -1; }
+}

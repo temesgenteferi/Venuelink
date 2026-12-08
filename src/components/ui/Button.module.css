@@ -1,0 +1,35 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  /* Optical centring for Fluent: push the line down by 0.08em. */
+  padding: calc(2 * var(--optical-shift)) 22px 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.primary { background: var(--action); color: var(--action-ink); }
+.primary:hover { background: var(--action-blue-press); color: var(--white); }
+
+.solid { background: var(--ink); color: var(--surface); }
+.solid:hover { background: var(--ink-body); }
+
+.outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.outline:hover { border-color: var(--ink); }
+
+.sm { min-height: 40px; padding-inline: 18px; font-size: 14px; }
+
+/* Hero pair on dark grounds: an Off White pill and a quiet raised pill. */
+.light { background: var(--off-white); color: var(--night-ink); }
+.light:hover { background: var(--white); }
+
+.subtle { background: rgba(249, 249, 249, 0.08); color: var(--ink); border-color: rgba(249, 249, 249, 0.14); }
+.subtle:hover { background: rgba(249, 249, 249, 0.14); }

@@ -1,34 +1,48 @@
 # Venuelink Website
 
-Marketing site for Venuelink, an event and venue booking platform. Static HTML, CSS and JavaScript, no build step.
+Marketing site for Venuelink, an event and venue booking platform. Built with Next.js and TypeScript.
 
 ## Pages
 
-| Page | File |
+| Page | Route |
 | --- | --- |
-| Home | `index.html` |
-| How It Works | `how-it-works.html` |
-| Venues | `venues.html` |
-| For Organizers | `organizers.html` |
-| For Venues | `for-venues.html` |
-| Assist | `assist.html` |
+| Home | `/` |
+| How It Works | `/how-it-works` |
+| Find a Venue | `/venues` (`/organizers` redirects here) |
+| For Venues | `/for-venues` |
+| Assist | `/assist` |
 
 ## Run locally
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File serve.ps1
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:3000.
 
-## Stack
+## Structure
 
-- `styles.css` holds the brand tokens and core components, and `pages.css` holds the inner-page layouts
-- `main.js` handles motion and interactions on every page (GSAP, ScrollTrigger and Lenis from CDN)
-- `assets/` holds the favicon and the lens mask
+- `src/app/(site)` holds the pages, sharing one layout with the header, scroll menu and footer
+- `src/components/sections` holds page sections, `src/components/ui` the smaller brand components
+- `src/lib/content.ts` holds the site copy and sample venue data
+- `src/styles/tokens.css` holds the brand tokens from the Venuelink Design System
+- `public/images` holds the photography, `public/brand` the logos and crossing lines
 
 ## Placeholders
 
-- Photos are temporary Unsplash images, linked rather than stored here. Replace them with real venue photography.
-- Inter Tight stands in for the brand typeface Fluent.
-- Venue names, people and quotes are mockup placeholders.
+- Venue listings, people and quotes are sample content for layout. Replace them before launch.
+- The event brief form on Assist (`/assist#describe`) sends to the team inbox through Web3Forms. Settings are in `src/lib/forms.ts`.
+
+## Deploy (Cloudflare)
+
+The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and the `venuelink` Worker serves those files (see `wrangler.jsonc`). There is no server.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Node version | 20 or newer |
+
+- `public/_redirects` sends the old `/organizers` page to `/venues`. Cloudflare reads it from `out/`.
+- Images are served as they are, so keep photos in `public/images` sized for the web (about 1200px wide, WebP).

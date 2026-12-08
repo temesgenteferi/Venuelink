@@ -1,0 +1,21 @@
+// Cloudflare Worker that serves the static export. The name must stay "venuelink" so deploys
+// update the existing Worker at venuelink.temesgen-teferri.workers.dev instead of creating a new one.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "venuelink",
+  "compatibility_date": "2026-12-01",
+  // Build the site before every deploy or preview upload, so out/ always exists
+  // even if a build command is missing in the Cloudflare dashboard.
+  "build": { "command": "npm run build" },
+  "assets": {
+    // Written by `npm run build` (Next.js static export).
+    "directory": "./out",
+    // /venues serves venues.html, and /venues.html redirects to /venues.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get the site's 404 page with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  // Needed by `wrangler preview`, which Cloudflare runs for branches other than main.
+  // Empty on purpose: previews use the same assets and settings as above.
+  "previews": {}
+}

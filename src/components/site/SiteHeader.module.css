@@ -1,0 +1,98 @@
+.header {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--space-24);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+
+.logo { flex: none; }
+
+/* Logo and nav sit together on the left; actions go right. */
+.nav { margin-left: var(--space-24); margin-right: auto; }
+.logo img { width: auto; height: 26px; }
+
+.links {
+  display: flex;
+  gap: var(--space-32);
+}
+
+.link,
+.login {
+  display: inline-block;
+  padding-block: 10px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ink-body);
+  transition: color 0.2s var(--ease-out);
+}
+
+.link:hover,
+.login:hover {
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+@media (max-width: 1000px) {
+  .nav { display: none; }
+}
+
+@media (max-width: 560px) {
+  .login { display: none; }
+}
+
+.link {
+  position: relative;
+}
+
+.link[aria-current="page"] {
+  color: var(--ink);
+}
+
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: translateX(-50%);
+}
+
+/* Narrow phones: the hero carries the same call to action right below. */
+@media (max-width: 420px) {
+  .actions > a:nth-last-child(2) { display: none; }
+}
+
+/* Menu button: only where the nav links are hidden. */
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menuButton:hover { border-color: var(--ink); }
+.burger { width: 16px; height: 6px; border-block: 1px solid currentColor; }
+
+@media (max-width: 1000px) {
+  .menuButton { display: inline-flex; }
+}
