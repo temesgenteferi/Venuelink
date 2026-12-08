@@ -4,6 +4,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "venuelink",
   "compatibility_date": "2026-12-01",
+  // Build the site before every deploy or preview upload, so out/ always exists
+  // even if a build command is missing in the Cloudflare dashboard.
+  "build": { "command": "npm run build" },
   "assets": {
     // Written by `npm run build` (Next.js static export).
     "directory": "./out",
