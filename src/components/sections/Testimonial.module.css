@@ -32,7 +32,8 @@
   overflow: hidden;
   border-radius: var(--radius-md);
 }
-.photo { object-fit: cover; object-position: center; }
+/* Keep Clara, on the right of a wide shot, in the frame. */
+.photo { object-fit: cover; object-position: 78% 40%; }
 
 @media (max-width: 900px) {
   .copy, .media { grid-column: 1 / -1; }

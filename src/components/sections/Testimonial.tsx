@@ -18,16 +18,16 @@ export function Testimonial() {
               made it with everything in front of me.”
             </p>
             <footer className={styles.cite}>
-              <span className={styles.name}>Maya Reyes</span>
-              <span className={styles.role}>Head of Events</span>
+              <span className={styles.name}>Clara Lindqvist</span>
+              <span className={styles.role}>Independent Event Planner</span>
             </footer>
           </blockquote>
         </div>
 
         <figure className={styles.media}>
           <Image
-            src="/images/people/maya-portrait.webp"
-            alt="Portrait of Maya Reyes, Head of Events"
+            src="/images/people/planner-sofa-laptop.webp"
+            alt="Clara Lindqvist on a sofa with her laptop, smiling at the camera"
             fill
             sizes="(max-width: 900px) 100vw, 42vw"
             className={styles.photo}
