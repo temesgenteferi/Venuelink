@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { DotLabel } from "@/components/ui/DotLabel";
 import styles from "./Testimonial.module.css";
 
-/** Option B for In Practice: one organizer's words, a portrait and the next step. */
+/** In Practice: one organizer's words, a portrait and the next step. */
 export function Testimonial() {
   return (
     <section data-theme="light" className={styles.section} aria-labelledby="testimonial-title">

@@ -1,4 +1,5 @@
-.section { padding-block: var(--section-y); background: var(--surface); color: var(--ink); }
+/* Follows Who It Is For on the same light surface, whose bottom padding already gives the --section-y gap. */
+.section { padding-bottom: var(--section-y); background: var(--surface); color: var(--ink); }
 
 .grid {
   display: grid;
