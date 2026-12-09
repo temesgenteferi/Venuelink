@@ -20,7 +20,7 @@
   width: 64%;
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 72%);
 }
-.photo { object-fit: cover; object-position: 60% 30%; }
+.photo { object-fit: cover; object-position: 50% 58%; }
 
 .content {
   position: relative;

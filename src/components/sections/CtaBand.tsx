@@ -15,7 +15,7 @@ type CtaBandProps = {
 
 /**
  * Closing call to action, right above the footer: a dark photo card on the light ground,
- * so it stands apart from the dark footer. The photo fades into Night Ink on the left.
+ * so it stands apart from the dark footer. The building photo fades into Night Ink on the left.
  */
 export function CtaBand({
   label = "Get Started",
@@ -36,7 +36,7 @@ export function CtaBand({
         <div data-theme="dark" className={styles.card}>
           <div className={styles.media}>
             <Image
-              src="/images/people/planner-floral.webp"
+              src="/images/places/curved-building.webp"
               alt=""
               fill
               sizes="(max-width: 900px) 100vw, 64vw"
