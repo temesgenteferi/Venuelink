@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
 import { DotLabel } from "@/components/ui/DotLabel";
 import styles from "./Testimonial.module.css";
 
@@ -23,23 +22,6 @@ export function Testimonial() {
               <span className={styles.role}>Head of Events</span>
             </footer>
           </blockquote>
-          <ul className={styles.facts}>
-            <li>
-              <span>Event</span>Product Launch
-            </li>
-            <li>
-              <span>Guests</span>180
-            </li>
-            <li>
-              <span>Venue</span>Harbor Hall
-            </li>
-          </ul>
-          <div className={styles.actions}>
-            <Button href="/assist#describe">Describe Your Event</Button>
-            <Button href="/how-it-works" variant="outline">
-              See How It Works
-            </Button>
-          </div>
         </div>
 
         <figure className={styles.media}>
