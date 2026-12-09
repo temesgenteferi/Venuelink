@@ -4,13 +4,14 @@ import { DotLabel } from "@/components/ui/DotLabel";
 import styles from "./Testimonial.module.css";
 
 /** In Practice: one organizer's words, a portrait and the next step. */
-export function Testimonial() {
+export function Testimonial({ theme = "light" }: { theme?: "light" | "dark" }) {
+  const titleId = `testimonial-title-${theme}`;
   return (
-    <section data-theme="light" className={styles.section} aria-labelledby="testimonial-title">
+    <section data-theme={theme} className={`${styles.section} ${theme === "dark" ? styles.dark : ""}`} aria-labelledby={titleId}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
           <DotLabel live>In Practice</DotLabel>
-          <h2 id="testimonial-title" className={styles.srOnly}>
+          <h2 id={titleId} className={styles.srOnly}>
             What Organizers Say
           </h2>
           <blockquote className={styles.quote}>
