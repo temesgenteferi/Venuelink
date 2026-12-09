@@ -55,6 +55,10 @@ export function CtaBand({
               />
             </div>
             <div className={styles.cardContent}>{content}</div>
+            {/* Lines 03 fades to transparent, so it sits over the photo without dark ends. */}
+            <div className={styles.cardLines} aria-hidden="true">
+              <Image src="/brand/lines-03.svg" alt="" width={2267} height={283} unoptimized className={styles.linesImg} />
+            </div>
           </div>
         </div>
       </section>
