@@ -41,8 +41,10 @@
   --line: #2a2c47;
   --line-strong: #5d6080;
   --accent-text: #337dfc;
-  --action: #337dfc;
-  --action-ink: #06081e;
+  /* Same filled blue with white text as on light grounds: 5.0:1 for the label, and the
+     button stays 3.9:1 against Night Ink (3.5:1 on Deep Indigo). */
+  --action: #2369e1;
+  --action-ink: #ffffff;
   --link: #7fadfd;
   --info-bg: #1b2350;
   --info-ink: #a8c6fe;
@@ -62,8 +64,10 @@
   --line: #36284f;
   --line-strong: #6a5f86;
   --accent-text: #337dfc;
-  --action: #337dfc;
-  --action-ink: #06081e;
+  /* Same filled blue with white text as on light grounds: 5.0:1 for the label, and the
+     button stays 3.9:1 against Night Ink (3.5:1 on Deep Indigo). */
+  --action: #2369e1;
+  --action-ink: #ffffff;
   --link: #7fadfd;
   --info-bg: #2a2160;
   --info-ink: #b9cffe;
