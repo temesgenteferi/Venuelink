@@ -6,14 +6,16 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { nav } from "@/lib/content";
+import { NavLinks } from "./NavLinks";
 import styles from "./SiteMenu.module.css";
 
 /** Other components open the menu by dispatching this event (the mobile header button does). */
 export const OPEN_MENU_EVENT = "venuelink:open-menu";
 
 /**
- * Compact bar that slides in when you scroll back up past the page header (logo left, call to action and
- * menu right), and the full-screen menu it opens.
+ * Bar that slides in when you scroll back up past the page header, and the full-screen menu it opens.
+ * On desktop it is the full header again (logo, links, Log In, call to action), as on Clusia; where the
+ * links do not fit it is compact (logo, call to action and menu).
  */
 export function SiteMenu() {
   const pathname = usePathname();
@@ -89,7 +91,13 @@ export function SiteMenu() {
         <Link href="/" className={styles.mark} aria-label="Venuelink home">
           <Image src="/brand/logo-light.svg" alt="" width={600} height={96} unoptimized />
         </Link>
+        <nav aria-label="Main" className={styles.barNav}>
+          <NavLinks items={nav} />
+        </nav>
         <div className={styles.barActions}>
+          <a href="#" className={styles.barLogin}>
+            Log In
+          </a>
           <Button href="/assist#describe" variant="light" size="sm">
             Describe Your Event
           </Button>

@@ -28,6 +28,17 @@
 
 .barActions { display: flex; align-items: center; gap: var(--space-8); }
 
+/* Desktop: the same links and Log In as the page header. The menu button only shows where they do not fit. */
+.barNav { margin-left: var(--space-24); margin-right: auto; }
+.barLogin { display: inline-block; padding: 10px var(--space-8); font-size: 14px; line-height: 1.2; color: var(--ink-body); transition: color 0.2s var(--ease-out); }
+.barLogin:hover { color: var(--ink); }
+.bar .menuButton { display: none; }
+
+@media (max-width: 1000px) {
+  .barNav, .barLogin { display: none; }
+  .bar .menuButton { display: inline-flex; }
+}
+
 .menuButton,
 .closeButton {
   position: relative;
