@@ -14,11 +14,7 @@ export default function HomePage() {
       <Showcase />
       <AudienceTabs />
       <Testimonial />
-      {/* Comparing: the same section in the dark theme. Keep one. */}
-      <Testimonial theme="dark" />
       <CtaBand />
-      {/* Comparing: the closing band in the light theme. Keep one. */}
-      <CtaBand theme="light" />
     </>
   );
 }

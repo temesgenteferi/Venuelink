@@ -1,9 +1,6 @@
 /* Follows Who It Is For on the same light surface, whose bottom padding already gives the --section-y gap. */
 .section { padding-bottom: var(--section-y); background: var(--surface); color: var(--ink); }
 
-/* On its own dark band it needs its top padding back. */
-.dark { padding-top: var(--section-y); }
-
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
