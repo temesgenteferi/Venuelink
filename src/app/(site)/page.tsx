@@ -14,6 +14,8 @@ export default function HomePage() {
       <Showcase />
       <AudienceTabs />
       <Testimonial />
+      {/* Comparing: closing band as a photo card (above) and with lines (below). Keep one. */}
+      <CtaBand variant="photo" />
       <CtaBand />
     </>
   );
