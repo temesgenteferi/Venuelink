@@ -1,21 +1,49 @@
-.section {
-  padding-top: var(--band-y);
-  border-bottom: 1px solid var(--line);
+.section { padding-block: var(--section-y); background: var(--surface); }
+.flushTop { padding-top: 0; }
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
 }
 
-.inner {
+/* The photo itself fades out to the left, so there is no edge where it meets the card. */
+.media {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 64%;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 72%);
+}
+.photo { object-fit: cover; object-position: 60% 30%; }
+
+.content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-24);
-  padding-bottom: var(--space-72);
+  max-width: 800px;
+  padding: var(--space-72) var(--space-56);
 }
-
-.inner h2 { max-width: 12em; }
+.content h2 { max-width: 12em; }
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-12);
   margin-top: var(--space-8);
+}
+
+@media (max-width: 900px) {
+  .card { flex-direction: column; align-items: stretch; min-height: 0; }
+  .media { position: relative; width: 100%; aspect-ratio: 4 / 3; mask-image: linear-gradient(0deg, transparent 0%, #000 50%); }
+  .content { padding: 0 var(--space-24) var(--space-32); }
 }

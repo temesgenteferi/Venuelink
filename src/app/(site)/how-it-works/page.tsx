@@ -39,6 +39,7 @@ export default function HowItWorksPage() {
       <Faq />
 
       <CtaBand
+        flushTop
         label="Try the First Step"
         lead="Start With"
         accent="One Request"
