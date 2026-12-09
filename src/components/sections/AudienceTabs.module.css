@@ -1,0 +1,179 @@
+.section { padding-top: var(--section-y); }
+
+.head { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); text-align: center; }
+
+/* Scroll length: one stretch of scrolling per point, while the stage stays pinned. */
+.track { position: relative; height: calc(100vh + var(--steps) * 70vh); }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 88px; /* room for the compact nav when it appears */
+  padding-bottom: var(--space-32);
+}
+
+.stage > :global(.container) { width: 100%; }
+
+/* Segmented toggle, centred above the content. */
+.tabs {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto var(--space-56);
+  padding: 6px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 14px 22px;
+  border: 0;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.tab:hover { color: var(--ink); }
+.tab[aria-current="true"] { background: var(--surface-sunken); color: var(--ink); }
+
+.icon { display: inline-flex; width: 22px; height: 22px; }
+.icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-56) var(--gutter);
+  align-items: center;
+}
+
+.copy { grid-column: 1 / span 5; }
+
+/* Points with a progress line on the left. */
+.points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+.point { position: relative; display: grid; grid-template-columns: 2px 1fr; column-gap: 40px; }
+
+.line { position: relative; background: var(--line); }
+
+/* Fills as the page scrolls through the active point. */
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(max(0.08, var(--step-progress, 0)));
+}
+
+.pointButton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-24) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pointTitle { font-size: clamp(24px, 2.2vw, 30px); font-weight: 300; line-height: 1.2; color: var(--ink); transition: opacity 300ms var(--ease-out); }
+.pointBody { max-width: 30rem; font-size: 16px; line-height: 1.55; color: var(--ink-body); transition: opacity 300ms var(--ease-out); }
+
+.point:not([data-active]) .pointTitle,
+.point:not([data-active]) .pointBody { opacity: 0.38; }
+.point:not([data-active]) .pointButton:hover .pointTitle,
+.point:not([data-active]) .pointButton:hover .pointBody { opacity: 0.7; }
+
+.cta { margin-top: var(--space-32); margin-left: calc(2px + 40px); }
+
+/* Photo with a frosted product panel over it. */
+.media {
+  grid-column: 7 / span 6;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 7 / 5;
+  max-height: calc(100vh - 260px);
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+
+.photo { object-fit: cover; animation: fadeIn 500ms var(--ease-out); }
+
+.panel {
+  position: relative;
+  width: min(78%, 440px);
+  padding: var(--space-24);
+  border: 1px solid rgba(249, 249, 249, 0.14);
+  border-radius: var(--radius-md);
+  background: rgba(6, 8, 30, 0.58);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--ink);
+  box-shadow: 0 20px 48px rgba(6, 8, 30, 0.35);
+  animation: rise 500ms var(--ease-out);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-8); font-size: 12px; color: var(--ink-muted); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); transform: translateY(calc(-1 * var(--optical-shift))); }
+
+.request p { margin: var(--space-12) 0 var(--space-16); font-size: 16px; line-height: 1.5; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+.list ul { list-style: none; margin: var(--space-12) 0 0; padding: 0; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) 0; border-top: 1px solid var(--line); font-size: 15px; }
+.list li:first-child { border-top: 0; }
+.list small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-muted); }
+
+.booked { display: flex; flex-direction: column; gap: var(--space-8); }
+.big { font-size: 22px; font-weight: 300; line-height: 1.25; }
+.sub { font-size: 13px; color: var(--ink-muted); }
+
+.brief { margin: 0; display: flex; flex-direction: column; }
+.brief > div { display: flex; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--line); font-size: 14px; }
+.brief > .eyebrow { margin-bottom: var(--space-8); }
+.brief > div:first-of-type { border-top: 0; }
+.brief dt { color: var(--ink-muted); }
+.brief dd { margin: 0; text-align: right; }
+.reply { align-self: flex-start; margin-top: var(--space-12); padding: 8px 14px; border-radius: 999px; background: var(--action); color: var(--action-ink); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .track { height: calc(100vh + var(--steps) * 60vh); }
+  .stage { padding-top: 76px; padding-bottom: var(--space-16); align-items: flex-start; }
+  .tabs { margin-bottom: var(--space-24); }
+  .body { gap: var(--space-24); }
+  .copy, .media { grid-column: 1 / -1; }
+  .media { order: -1; aspect-ratio: auto; height: 34vh; max-height: none; }
+  .panel { width: 88%; padding: var(--space-16); }
+  .point { column-gap: var(--space-24); }
+  .pointButton { padding: var(--space-12) 0; }
+  .pointTitle { font-size: 20px; }
+  /* Only the active point shows its text on small screens, so the stage fits. */
+  .point:not([data-active]) .pointBody { display: none; }
+  .cta { margin-top: var(--space-16); margin-left: calc(2px + var(--space-24)); }
+}
+
+@media (max-width: 480px) {
+  .tab { padding: 12px 14px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .panel { animation: none; }
+}

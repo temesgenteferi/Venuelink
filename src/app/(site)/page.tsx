@@ -1,4 +1,4 @@
-import { Audiences } from "@/components/sections/Audiences";
+import { AudienceTabs } from "@/components/sections/AudienceTabs";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
@@ -12,7 +12,7 @@ export default function HomePage() {
       <Hero />
       <Statement />
       <Showcase />
-      <Audiences />
+      <AudienceTabs />
       <Story />
       <CtaBand />
     </>
