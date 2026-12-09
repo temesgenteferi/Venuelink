@@ -14,7 +14,7 @@ const rows: { venue: string; city: string; guests: string; why: string; status: 
 /** Light section: the product itself, set over photography, the product itself over photography. */
 export function Showcase() {
   return (
-    <section className={styles.section} aria-labelledby="showcase-title">
+    <section data-ground="light" className={styles.section} aria-labelledby="showcase-title">
       <div className="container">
         <div className={styles.head}>
           <DotLabel>The Shortlist</DotLabel>

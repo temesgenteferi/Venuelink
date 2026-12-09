@@ -6,7 +6,7 @@ import styles from "./Faq.module.css";
 /** Two columns: the headline holds still on the left, questions open on the right. */
 export function Faq() {
   return (
-    <section className={styles.section} aria-labelledby="faq-title">
+    <section data-ground="light" className={styles.section} aria-labelledby="faq-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.head}>
           <DotLabel>Questions</DotLabel>

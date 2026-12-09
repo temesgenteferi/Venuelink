@@ -53,7 +53,7 @@ export default function FindAVenuePage() {
         }
       />
 
-      <Section id="browse" labelledBy="browse-title" flushTop>
+      <Section id="browse" labelledBy="browse-title">
         <SectionHead
           id="browse-title"
           label="Venues"

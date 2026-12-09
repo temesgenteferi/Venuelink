@@ -11,8 +11,6 @@ type CtaBandProps = {
   tail?: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
-  /** Drop the top padding when the section above is on the same light ground and already ends with --section-y. */
-  flushTop?: boolean;
 };
 
 /**
@@ -26,12 +24,12 @@ export function CtaBand({
   tail = "by You.",
   primary = { label: "Describe Your Event", href: "/assist#describe" },
   secondary = { label: "List Your Venue", href: "/for-venues" },
-  flushTop = false,
 }: CtaBandProps) {
   return (
     <section
       data-theme="light"
-      className={[styles.section, flushTop && styles.flushTop].filter(Boolean).join(" ")}
+      data-ground="light"
+      className={styles.section}
       aria-labelledby="cta-title"
     >
       <div className="container">

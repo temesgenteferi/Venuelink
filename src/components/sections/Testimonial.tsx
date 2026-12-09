@@ -6,7 +6,7 @@ import styles from "./Testimonial.module.css";
 /** In Practice: one organizer's words, a portrait and the next step. */
 export function Testimonial() {
   return (
-    <section data-theme="light" className={styles.section} aria-labelledby="testimonial-title">
+    <section data-theme="light" data-ground="light" className={styles.section} aria-labelledby="testimonial-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
           <DotLabel live>In Practice</DotLabel>

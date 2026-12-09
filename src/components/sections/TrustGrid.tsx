@@ -23,7 +23,7 @@ type PhotoListProps = {
 /** One photo, optionally with a product moment on it, beside a numbered list of points. */
 export function PhotoList({ id, label, lead, accent, tail, intro, items, image, overlay, flip = false }: PhotoListProps) {
   return (
-    <section className={styles.section} aria-labelledby={id}>
+    <section data-ground="light" className={styles.section} aria-labelledby={id}>
       <div className={`container ${styles.grid} ${flip ? styles.flip : ""}`}>
         <figure className={styles.media}>
           <Image

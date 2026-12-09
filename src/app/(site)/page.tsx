@@ -14,7 +14,7 @@ export default function HomePage() {
       <Showcase />
       <AudienceTabs />
       <Testimonial />
-      <CtaBand flushTop />
+      <CtaBand />
     </>
   );
 }

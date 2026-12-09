@@ -20,7 +20,7 @@ type WalkthroughProps = {
 /** Sticky step list on the left, one card per step on the right. */
 export function Walkthrough({ id, label, lead, accent, tail, steps, moments }: WalkthroughProps) {
   return (
-    <section id={id} className={styles.section} aria-labelledby="walk-title">
+    <section id={id} data-ground="sunken" className={styles.section} aria-labelledby="walk-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.side}>
           <DotLabel>{label}</DotLabel>

@@ -8,7 +8,7 @@ import styles from "./Statement.module.css";
 /** Night Ink band after the hero: one centred statement, product moments around it, three plain points below. */
 export function Statement() {
   return (
-    <section data-theme="dark" className={styles.section} aria-labelledby="statement-title">
+    <section data-theme="dark" data-ground="dark" className={styles.section} aria-labelledby="statement-title">
       <div className={`container ${styles.stage}`}>
         <Headline
           id="statement-title"

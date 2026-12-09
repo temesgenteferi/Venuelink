@@ -1,5 +1,4 @@
 .section { padding-block: var(--section-y); background: var(--surface); }
-.flushTop { padding-top: 0; }
 
 .card {
   position: relative;

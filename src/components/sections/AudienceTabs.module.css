@@ -4,15 +4,18 @@
  * --space-56 between tabs and content, and --space-56 below the content.
  */
 .section {
+  --stage-top: calc(var(--space-72) + var(--space-24));
   padding-top: var(--section-y);
   /* The stage already keeps --space-56 under its content, so together this is --section-y. */
   padding-bottom: calc(var(--section-y) - var(--space-56));
 }
 
-.head { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); text-align: center; }
+.head { display: flex; flex-direction: column; align-items: center; gap: var(--head-gap); text-align: center; }
 
 /* Scroll length: one stretch of scrolling per point, while the stage stays pinned. */
-.track { position: relative; height: calc(100vh + var(--steps) * 70vh); }
+/* The stage keeps room above the tabs for the compact nav once pinned; pulling the track up by
+   the difference keeps the head-to-tabs gap at --head-space before it pins. */
+.track { position: relative; height: calc(100vh + var(--steps) * 70vh); margin-top: calc(var(--head-space) - var(--stage-top)); }
 
 /* Pinned stage: full screen height up to a cap, centred on very tall screens. */
 .stage {
@@ -20,7 +23,7 @@
   position: sticky;
   top: max(0px, (100vh - var(--stage-max)) / 2);
   height: min(100vh, var(--stage-max));
-  padding-top: calc(var(--space-72) + var(--space-24));
+  padding-top: var(--stage-top);
   padding-bottom: var(--space-56);
 }
 
@@ -176,7 +179,8 @@
 .reply { align-self: flex-start; margin-top: var(--space-12); padding: var(--space-8) var(--space-16); border-radius: var(--radius-pill); background: var(--action); color: var(--action-ink); font-size: 13px; }
 
 @media (min-width: 901px) and (max-height: 860px) {
-  .stage { padding-top: var(--space-72); padding-bottom: var(--space-32); }
+  .section { --stage-top: var(--space-72); }
+  .stage { padding-bottom: var(--space-32); }
   .stage > :global(.container) { row-gap: var(--space-32); }
   .pointButton { padding: var(--space-16) 0; gap: var(--space-8); }
   .pointTitle { font-size: 24px; }
@@ -186,7 +190,8 @@
 @media (max-width: 900px) {
   .track { height: calc(100vh + var(--steps) * 60vh); }
   .section { padding-bottom: calc(var(--section-y) - var(--space-24)); }
-  .stage { padding-top: var(--space-72); padding-bottom: var(--space-24); }
+  .section { --stage-top: var(--space-72); }
+  .stage { padding-bottom: var(--space-24); }
   .stage > :global(.container) { row-gap: var(--space-24); }
   .body { grid-template-rows: auto auto; align-content: start; gap: var(--space-24); }
   .copy, .media { grid-column: 1 / -1; }

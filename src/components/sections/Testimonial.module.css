@@ -1,5 +1,4 @@
-/* Follows Who It Is For on the same light surface, whose bottom padding already gives the --section-y gap. */
-.section { padding-bottom: var(--section-y); background: var(--surface); color: var(--ink); }
+.section { padding-block: var(--section-y); background: var(--surface); color: var(--ink); }
 
 .grid {
   display: grid;
@@ -11,7 +10,7 @@
 
 .copy { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; }
 
-.quote { margin: var(--space-32) 0 0; }
+.quote { margin: var(--head-gap) 0 0; }
 .quote p {
   font-size: clamp(26px, 2.4vw, 36px);
   font-weight: 300;

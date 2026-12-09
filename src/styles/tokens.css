@@ -94,7 +94,13 @@
   --breakout: 40px;
   --wide-inset: var(--space-24);
   --section-y: var(--space-140);
-  --band-y: var(--space-120);
+  /* Rhythm. Every section pads --section-y on its own background; two neighbours on the
+     same background share one gap (see globals.css). Inside a section: label to headline is
+     --head-gap, the head to its content is --head-space, big blocks are --block-gap apart. */
+  --head-gap: var(--space-24);
+  --head-space: var(--space-56);
+  --block-gap: var(--space-120);
+  --hero-y: var(--space-72);
 
   /* Fluent places caps 0.08em above the line-box centre (ascent .78, cap .72, descent .22). */
   --optical-shift: 0.08em;
@@ -107,6 +113,7 @@
     --page-margin: var(--space-24);
     --wide-inset: var(--space-12);
     --section-y: 96px;
-    --band-y: 88px;
+    --block-gap: var(--space-72);
+    --hero-y: var(--space-56);
   }
 }

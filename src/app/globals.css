@@ -83,3 +83,11 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Two sections in a row on the same background share one --section-y gap instead of two. */
+main > [data-ground="light"] + [data-ground="light"],
+main > [data-ground="sunken"] + [data-ground="sunken"],
+main > [data-ground="dark"] + [data-ground="dark"],
+main > [data-ground="indigo"] + [data-ground="indigo"] {
+  padding-top: 0;
+}

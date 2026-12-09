@@ -186,7 +186,7 @@ export function AudienceTabs() {
   const firstStepOf = (i: number) => steps.findIndex((s) => s.sideIndex === i);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-labelledby="audience-tabs-title">
+    <section ref={sectionRef} data-ground="light" className={styles.section} aria-labelledby="audience-tabs-title">
       <div className={`container ${styles.head}`}>
         <DotLabel>Who It Is For</DotLabel>
         <Headline id="audience-tabs-title" lead="Two Sides of" accent="Every Booking" />
