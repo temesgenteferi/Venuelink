@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { PanelGrid } from "@/components/sections/PanelGrid";
+import { RequestTipsPractice } from "@/components/sections/RequestTips";
 import { Section } from "@/components/sections/Section";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { PhotoList, ReasonCard } from "@/components/sections/TrustGrid";
 import { VenueBrowser } from "@/components/sections/VenueBrowser";
 import { Button } from "@/components/ui/Button";
 import { QuoteCard } from "@/components/ui/QuoteCard";
-import { organizerPoints, requestTips } from "@/lib/content";
+import { organizerPoints } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Find a Venue",
@@ -64,7 +64,7 @@ export default function FindAVenuePage() {
         <VenueBrowser />
       </Section>
 
-      <Section id="tips" labelledBy="tips-title" theme="indigo">
+      <Section id="tips" labelledBy="tips-title" theme="dark">
         <SectionHead
           id="tips-title"
           label="Before You Write"
@@ -73,7 +73,7 @@ export default function FindAVenuePage() {
           accent="Your Request"
           intro="Four details that help venues reply quickly and help Assist sort the rooms."
         />
-        <PanelGrid items={requestTips} columns={4} standalone />
+        <RequestTipsPractice />
       </Section>
 
       <CtaBand
