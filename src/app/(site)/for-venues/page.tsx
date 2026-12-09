@@ -3,7 +3,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { venueMoments } from "@/components/sections/moments";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoList, ReasonCard } from "@/components/sections/TrustGrid";
-import { Walkthrough } from "@/components/sections/Walkthrough";
+import { VenueStepsStage } from "@/components/sections/VenueSteps";
 import { AssistChip } from "@/components/ui/AssistChip";
 import { Button } from "@/components/ui/Button";
 import { venuePoints, venueSteps } from "@/lib/content";
@@ -51,7 +51,7 @@ export default function ForVenuesPage() {
         flip
       />
 
-      <Walkthrough id="list" label="How It Works for Venues" lead="Four Steps to Your" accent="Next Booking" steps={venueSteps} moments={venueMoments} />
+      <VenueStepsStage id="list" label="How It Works for Venues" lead="Four Steps to Your" accent="Next Booking" steps={venueSteps} moments={venueMoments} />
 
       <CtaBand
         label="List Your Venue"
