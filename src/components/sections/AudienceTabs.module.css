@@ -133,8 +133,11 @@
 .photo { object-fit: cover; animation: fadeIn 500ms var(--ease-out); }
 
 .panel {
+  /* Dividers on frosted glass: a soft light line, not the solid dark-theme one. */
+  --line: rgba(249, 249, 249, 0.14);
   position: relative;
   width: min(78%, 440px);
+  max-height: calc(100% - 2 * var(--space-24));
   padding: var(--space-24);
   border: 1px solid rgba(249, 249, 249, 0.14);
   border-radius: var(--radius-md);
@@ -187,15 +190,30 @@
   .stage > :global(.container) { row-gap: var(--space-24); }
   .body { grid-template-rows: auto auto; align-content: start; gap: var(--space-24); }
   .copy, .media { grid-column: 1 / -1; }
-  .media { order: -1; aspect-ratio: auto; height: 34vh; max-height: none; }
+  /* The photo grows to fit its panel, keeping a clear margin around it. */
+  /* Same height for every point (the tallest panel plus its margins), so nothing below jumps while scrolling. */
+  .media { order: -1; height: 292px; padding: var(--space-24) var(--space-16); }
   .copy { align-self: start; }
-  .panel { width: 88%; padding: var(--space-16); }
+  .panel { width: 100%; max-height: none; padding: var(--space-16); }
+  .request p { margin: var(--space-8) 0 var(--space-12); font-size: 14px; }
+  .list ul { margin-top: var(--space-8); }
+  .list li { padding: var(--space-8) 0; font-size: 14px; }
+  .list small { font-size: 11px; }
+  .big { font-size: 18px; }
+  .brief > div { padding: var(--space-8) 0; font-size: 13px; }
+  .reply { margin-top: var(--space-8); }
   .point { column-gap: var(--space-24); }
   .pointButton { padding: var(--space-12) 0; }
   .pointTitle { font-size: 20px; }
   /* Only the active point shows its text on small screens, so the stage fits. */
   .point:not([data-active]) .pointBody { display: none; }
   .cta { margin-top: var(--space-16); margin-left: calc(2px + var(--space-24)); }
+}
+
+/* Short phones: keep only the active point, so the photo, text and button still fit. */
+@media (max-width: 900px) and (max-height: 740px) {
+  .media { height: 276px; padding: var(--space-16); }
+  .point:not([data-active]) { display: none; }
 }
 
 @media (max-width: 480px) {
