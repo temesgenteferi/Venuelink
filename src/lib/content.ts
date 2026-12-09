@@ -146,10 +146,10 @@ export const requestTips: Point[] = [
 export const venueFilters = ["All Venues", "Launches", "Dinners", "Receptions", "Talks", "Conferences", "Workshops"];
 
 /** Home statement band: bold lead-in, then the sentence. */
-export const statementPoints: { lead: string; body: string }[] = [
-  { lead: "What it does.", body: "One request reaches the venues that fit your date, guests and budget, and the replies come back in one place." },
-  { lead: "Who decides.", body: "Assist reads, matches and sorts. You choose who to ask, and you confirm the room. So does the venue team." },
-  { lead: "What it replaces.", body: "The week of back-and-forth emails, the spreadsheet of quotes and the calls to check a date is still free." },
+export const statementPoints: { title: string; body: string }[] = [
+  { title: "What It Does", body: "One request reaches the venues that fit your date, guests and budget, and the replies come back in one place." },
+  { title: "Who Decides", body: "Assist reads, matches and sorts. You choose who to ask, and you confirm the room. So does the venue team." },
+  { title: "What It Replaces", body: "The week of back-and-forth emails, the spreadsheet of quotes and the calls to check a date is still free." },
 ];
 
 export const faqs: { q: string; a: string }[] = [

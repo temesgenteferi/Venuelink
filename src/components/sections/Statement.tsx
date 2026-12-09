@@ -58,13 +58,14 @@ export function Statement() {
         </div>
       </div>
 
-      <div className={`container ${styles.points}`}>
+      <ul className={`container ${styles.points}`}>
         {statementPoints.map((p) => (
-          <p key={p.lead}>
-            <strong>{p.lead}</strong> {p.body}
-          </p>
+          <li key={p.title} className={styles.point}>
+            <h3 className={styles.pointTitle}>{p.title}</h3>
+            <p className={styles.pointBody}>{p.body}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
