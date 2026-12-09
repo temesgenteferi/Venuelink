@@ -44,8 +44,8 @@ export function Testimonial() {
 
         <figure className={styles.media}>
           <Image
-            src="/images/people/maya-meeting.webp"
-            alt="Maya Reyes laughing with a colleague in a meeting"
+            src="/images/people/maya-portrait.webp"
+            alt="Portrait of Maya Reyes, Head of Events"
             fill
             sizes="(max-width: 900px) 100vw, 42vw"
             className={styles.photo}
