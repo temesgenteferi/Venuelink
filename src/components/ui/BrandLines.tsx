@@ -9,7 +9,7 @@ const SIZES = { 1: [2267, 304], 2: [2267, 283], 3: [2267, 283] } as const;
 
 /**
  * The brand's crossing-lines artwork. A finished vector: placed whole,
- * scaled proportionally, never redrawn, cropped or recoloured. Dark grounds only.
+ * scaled proportionally, never redrawn, cropped or recoloured. Lines 01 and 02 fade to dark, so they need a dark ground; lines 03 fades to transparent.
  */
 export function BrandLines({ variant = 1, className }: BrandLinesProps) {
   const [width, height] = SIZES[variant];
