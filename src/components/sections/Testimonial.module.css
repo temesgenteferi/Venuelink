@@ -50,7 +50,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
 }
-.photo { object-fit: cover; object-position: 55% center; }
+.photo { object-fit: cover; object-position: 70% 10%; }
 
 @media (max-width: 900px) {
   .copy, .media { grid-column: 1 / -1; }

@@ -20,7 +20,7 @@ export function Testimonial() {
             </p>
             <footer className={styles.cite}>
               <span className={styles.name}>Maya Reyes</span>
-              <span className={styles.role}>Event Lead, Northlight Events</span>
+              <span className={styles.role}>Head of Events</span>
             </footer>
           </blockquote>
           <ul className={styles.facts}>
@@ -44,8 +44,8 @@ export function Testimonial() {
 
         <figure className={styles.media}>
           <Image
-            src="/images/people/host-striped-smile.webp"
-            alt="Maya Reyes, smiling in a meeting"
+            src="/images/people/maya-meeting.webp"
+            alt="Maya Reyes laughing with a colleague in a meeting"
             fill
             sizes="(max-width: 900px) 100vw, 42vw"
             className={styles.photo}
