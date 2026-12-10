@@ -152,9 +152,13 @@
   .pointBody { max-width: none; font-size: 16px; }
 }
 
+/* Tablets: two moments, set on opposite corners so the statement sits balanced between them,
+   in a shorter stage than desktop. */
 @media (max-width: 1100px) {
-  .m { width: 228px; }
+  .stage { min-height: 480px; }
+  .m { width: 256px; }
   .m2, .m4 { display: none; }
+  .m3 { top: auto; bottom: 0; }
 }
 
 @media (max-width: 760px) {
