@@ -47,10 +47,14 @@
   .nav { display: none; }
 }
 
-/* Tablets and phones: just the logo and the menu. Log In lives in the menu, and the hero
-   right below carries the same call to action. */
+/* Tablets: logo, call to action and menu. Log In lives in the menu. */
 @media (max-width: 1000px) {
-  .login, .actions > a:nth-last-child(2) { display: none; }
+  .login { display: none; }
+}
+
+/* Phones: just the logo and the menu; the hero right below carries the same call to action. */
+@media (max-width: 560px) {
+  .actions > a:nth-last-child(2) { display: none; }
 }
 
 .link {
