@@ -47,8 +47,10 @@
   .nav { display: none; }
 }
 
-@media (max-width: 560px) {
-  .login { display: none; }
+/* Tablets and phones: just the logo and the menu. Log In lives in the menu, and the hero
+   right below carries the same call to action. */
+@media (max-width: 1000px) {
+  .login, .actions > a:nth-last-child(2) { display: none; }
 }
 
 .link {
@@ -71,10 +73,6 @@
   transform: translateX(-50%);
 }
 
-/* Narrow phones: the hero carries the same call to action right below. */
-@media (max-width: 420px) {
-  .actions > a:nth-last-child(2) { display: none; }
-}
 
 /* Menu button: only where the nav links are hidden. */
 .menuButton {
