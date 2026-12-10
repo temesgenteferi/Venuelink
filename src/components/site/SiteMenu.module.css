@@ -190,3 +190,27 @@
 @media (prefers-reduced-motion: reduce) {
   .bar, .overlay, .list li, .foot { transition: none; }
 }
+
+/* Desktop: the bar returns as the page header itself, edge to edge on Night Ink, with the
+   logo, links and actions in the same places as before you scrolled. */
+@media (min-width: 1001px) {
+  .bar {
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--space-24) max(var(--page-margin), calc((100% - var(--content-max)) / 2));
+    border: 0;
+    border-bottom: 1px solid rgba(249, 249, 249, 0.08);
+    border-radius: 0;
+    background: var(--night-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    transform: translateY(-100%);
+  }
+  .bar[data-visible="true"] { transform: none; }
+  .mark img { height: 26px; }
+  .bar .barActions { gap: var(--space-16); }
+  /* The header puts 24px of gap plus 24px of margin before the links. */
+  .barNav { margin-left: var(--space-32); }
+}
