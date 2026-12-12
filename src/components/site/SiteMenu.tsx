@@ -87,7 +87,7 @@ export function SiteMenu() {
 
   return (
     <>
-      <div className={styles.bar} data-theme="dark" data-visible={scrolled && !open} inert={!scrolled || open}>
+      <div className={styles.bar} data-site-bar data-theme="dark" data-visible={scrolled && !open} inert={!scrolled || open}>
         <Link href="/" className={styles.mark} aria-label="Venuelink home">
           <Image src="/brand/logo-light.svg" alt="" width={600} height={96} unoptimized />
         </Link>

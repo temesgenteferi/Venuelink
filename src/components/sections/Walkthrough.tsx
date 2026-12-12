@@ -19,14 +19,17 @@ type WalkthroughProps = {
 
 /** Sticky step list on the left, one card per step on the right. */
 export function Walkthrough({ id, label, lead, accent, tail, steps, moments }: WalkthroughProps) {
+  const navSteps = steps.map((s, i) => ({ id: `step-${i + 1}`, label: s.step.replace(/^\d+ /, "") }));
   return (
     <section id={id} data-ground="sunken" className={styles.section} aria-labelledby="walk-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.side}>
           <DotLabel>{label}</DotLabel>
           <Headline id="walk-title" size="heading-2" lead={lead} accent={accent} tail={tail} />
-          <StepNav steps={steps.map((s, i) => ({ id: `step-${i + 1}`, label: s.step.replace(/^\d+ /, "") }))} />
+          <StepNav steps={navSteps} />
         </div>
+        {/* Smaller screens: the same steps as a slider that sticks to the top while the cards scroll. */}
+        <StepNav steps={navSteps} variant="bar" />
         <ol className={styles.cards}>
           {steps.map((s, i) => (
             <li key={s.step} id={`step-${i + 1}`} className={styles.card}>
