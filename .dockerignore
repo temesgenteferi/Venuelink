@@ -1,0 +1,8 @@
+# Kept out of the container build: installed and built fresh inside it.
+node_modules
+.next
+out
+.git
+.wrangler
+.env*
+*.log
