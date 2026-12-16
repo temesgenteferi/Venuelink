@@ -24,6 +24,9 @@ export type Venue = {
   tags: string[];
   /** Why Assist would surface it, in the brand's "name what AI did" voice. */
   fit: string;
+  /** Photo in public/images/venues, cropped 4:3, and what it shows. */
+  photo: string;
+  alt: string;
 };
 
 export const nav: NavItem[] = [
@@ -127,12 +130,12 @@ export const venueSteps: FlowStep[] = [
 
 /** Sample listings for layout. Replace with real venues before launch. */
 export const venues: Venue[] = [
-  { slug: "harbor-hall", name: "Harbor Hall", city: "Lisbon", kind: "Waterfront Hall", seated: 180, standing: 300, tags: ["Launches", "Summits"], fit: "Matched to a 180-guest launch" },
-  { slug: "the-glasshouse", name: "The Glasshouse", city: "Amsterdam", kind: "Conservatory", seated: 90, standing: 160, tags: ["Dinners", "Receptions"], fit: "Daylight and garden access" },
-  { slug: "atelier-nine", name: "Atelier Nine", city: "Paris", kind: "Studio Loft", seated: 60, standing: 120, tags: ["Workshops", "Showcases"], fit: "Flexible layout for workshops" },
-  { slug: "riverside-library", name: "Riverside Library Rooms", city: "London", kind: "Heritage Rooms", seated: 120, standing: 200, tags: ["Talks", "Dinners"], fit: "Stage and seating for talks" },
-  { slug: "orchard-terrace", name: "Orchard Terrace", city: "Barcelona", kind: "Rooftop Terrace", seated: 80, standing: 150, tags: ["Receptions", "Parties"], fit: "Evening terrace for receptions" },
-  { slug: "the-foundry-stage", name: "The Foundry Stage", city: "Berlin", kind: "Converted Foundry", seated: 400, standing: 650, tags: ["Conferences", "Launches"], fit: "Main stage for large conferences" },
+  { slug: "harbor-hall", name: "Harbor Hall", city: "Lisbon", kind: "Waterfront Hall", seated: 180, standing: 300, tags: ["Launches", "Summits"], fit: "Matched to a 180-guest launch", photo: "/images/venues/harbor-hall.webp", alt: "A wood-lined hall with tiered seating around a stage set with a grand piano and drums" },
+  { slug: "the-glasshouse", name: "The Glasshouse", city: "Amsterdam", kind: "Glass Foyer", seated: 90, standing: 160, tags: ["Dinners", "Receptions"], fit: "Daylight and lounge seating", photo: "/images/venues/the-glasshouse.webp", alt: "A bright foyer with tall windows, lounge seating and large artworks" },
+  { slug: "atelier-nine", name: "Atelier Nine", city: "Paris", kind: "Studio Loft", seated: 60, standing: 120, tags: ["Workshops", "Showcases"], fit: "Flexible layout for workshops", photo: "/images/venues/atelier-nine.webp", alt: "A white gallery space with framed works on the walls and a sculpture on a low plinth" },
+  { slug: "riverside-library", name: "Riverside Library Rooms", city: "London", kind: "Heritage Rooms", seated: 120, standing: 200, tags: ["Talks", "Dinners"], fit: "Heritage setting for talks and dinners", photo: "/images/venues/riverside-library.webp", alt: "A long heritage corridor of display cases and polished parquet, lit from a window at the far end" },
+  { slug: "lantern-hall", name: "Lantern Hall", city: "Kyoto", kind: "Banquet Hall", seated: 240, standing: 400, tags: ["Dinners", "Receptions"], fit: "Lantern ceiling for gala dinners", photo: "/images/venues/lantern-hall.webp", alt: "A banquet hall under a ceiling of paper lanterns, with a painted mural along the far wall" },
+  { slug: "the-foundry-stage", name: "The Foundry Stage", city: "Berlin", kind: "Converted Foundry", seated: 400, standing: 650, tags: ["Conferences", "Launches"], fit: "Main stage for large conferences", photo: "/images/venues/the-foundry-stage.webp", alt: "A large dark auditorium with rows of seats facing the stage and a control desk in the middle" },
 ];
 
 /** Find a Venue: what makes a request easy to match. */

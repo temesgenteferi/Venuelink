@@ -2,12 +2,13 @@ import type { Venue } from "@/lib/content";
 import { StatusPill } from "./StatusPill";
 import styles from "./VenueCard.module.css";
 
-/** A venue listing. Photography slot shows a labelled placeholder until real images arrive. */
+/** A venue listing: photo with the reason Assist matched it, then name, place, capacity and tags. */
 export function VenueCard({ venue }: { venue: Venue }) {
   return (
     <article className={styles.card} aria-labelledby={`venue-${venue.slug}`}>
-      <div className={styles.photo} role="img" aria-label={`${venue.name} photo placeholder`}>
-        <span className={styles.photoLabel}>Venue Photography</span>
+      <div className={styles.photo}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as they are */}
+        <img className={styles.image} src={venue.photo} alt={venue.alt} width={1200} height={900} loading="lazy" decoding="async" />
         <span className={styles.fit}>{venue.fit}</span>
       </div>
       <div className={styles.body}>

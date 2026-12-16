@@ -63,7 +63,7 @@ const sides: Side[] = [
             <ul>
               <li><span>The Glasshouse<small>Amsterdam · 90 seated</small></span><StatusPill tone="info">Date Open</StatusPill></li>
               <li><span>Atelier Nine<small>Paris · 60 seated</small></span><StatusPill tone="waiting">Too Small</StatusPill></li>
-              <li><span>Orchard Terrace<small>Barcelona · 80 seated</small></span><StatusPill tone="waiting">Checking</StatusPill></li>
+              <li><span>Lantern Hall<small>Kyoto · 240 seated</small></span><StatusPill tone="waiting">Checking</StatusPill></li>
             </ul>
           </div>
         ),
