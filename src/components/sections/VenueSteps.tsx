@@ -66,8 +66,8 @@ export function VenueStepsStage({ id, label, lead, accent, steps, moments }: Pro
 
         <figure className={styles.stage}>
           <Image
-            src="/images/people/host-striped-smile.webp"
-            alt="A venue manager smiling as she reads a new request"
+            src="/images/people/organizer-glasses-meeting.webp"
+            alt="A venue manager listening as an organizer describes the event"
             fill
             sizes="(max-width: 900px) 100vw, 55vw"
             className={styles.photo}

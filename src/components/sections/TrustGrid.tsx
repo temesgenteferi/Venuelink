@@ -16,16 +16,19 @@ type PhotoListProps = {
   image: { src: string; alt: string; position?: string };
   /** A product moment laid over the photo. */
   overlay?: ReactNode;
+  /** Where the product moment sits: bottom (default) or top, to keep it off the people in the photo. */
+  overlayAt?: "top" | "bottom";
   /** Put the photo on the right. */
   flip?: boolean;
 };
 
 /** One photo, optionally with a product moment on it, beside a numbered list of points. */
-export function PhotoList({ id, label, lead, accent, tail, intro, items, image, overlay, flip = false }: PhotoListProps) {
+export function PhotoList({ id, label, lead, accent, tail, intro, items, image, overlay, overlayAt = "bottom", flip = false }: PhotoListProps) {
   return (
     <section data-ground="light" className={styles.section} aria-labelledby={id}>
       <div className={`container ${styles.grid} ${flip ? styles.flip : ""}`}>
         <figure className={styles.media}>
+          <div className={styles.frame}>
           <Image
             src={image.src}
             alt={image.alt}
@@ -34,8 +37,9 @@ export function PhotoList({ id, label, lead, accent, tail, intro, items, image, 
             className={styles.photo}
             style={image.position ? { objectPosition: image.position } : undefined}
           />
+          </div>
           {overlay ? (
-            <div className={styles.reason} aria-hidden="true">
+            <div className={`${styles.reason} ${overlayAt === "top" ? styles.reasonTop : ""}`} aria-hidden="true">
               {overlay}
             </div>
           ) : null}

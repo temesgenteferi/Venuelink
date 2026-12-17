@@ -13,23 +13,48 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  transition: box-shadow 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+/* Press: the pill sinks slightly, so a click feels registered. */
+.button:active { transform: scale(0.97); }
+
+/* Label roll: the label slides up and an identical copy slides in from below. */
+.roll {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.5s var(--ease-out);
+}
+.button:hover .track,
+.button:focus-visible .track { transform: translateY(-50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { transition: none; }
+  .button:hover .track,
+  .button:focus-visible .track { transform: none; }
+  .button:active { transform: none; }
 }
 
 .primary { background: var(--action); color: var(--action-ink); }
-.primary:hover { background: var(--action-blue-press); color: var(--white); }
+.primary:hover { background: var(--action-blue-press); color: var(--white); box-shadow: 0 8px 24px rgba(35, 105, 225, 0.35); }
 
 .solid { background: var(--ink); color: var(--surface); }
 .solid:hover { background: var(--ink-body); }
 
 .outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-.outline:hover { border-color: var(--ink); }
+.outline:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 
 .sm { min-height: 40px; padding-inline: 18px; font-size: 14px; }
 
 /* Hero pair on dark grounds: an Off White pill and a quiet raised pill. */
 .light { background: var(--off-white); color: var(--night-ink); }
-.light:hover { background: var(--white); }
+.light:hover { background: var(--white); box-shadow: 0 0 0 4px rgba(249, 249, 249, 0.18); }
 
 .subtle { background: rgba(249, 249, 249, 0.08); color: var(--ink); border-color: rgba(249, 249, 249, 0.14); }
-.subtle:hover { background: rgba(249, 249, 249, 0.14); }
+.subtle:hover { background: rgba(249, 249, 249, 0.2); border-color: rgba(249, 249, 249, 0.4); }

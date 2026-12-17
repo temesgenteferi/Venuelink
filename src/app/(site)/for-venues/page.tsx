@@ -40,7 +40,8 @@ export default function ForVenuesPage() {
         accent="Better Fits"
         intro="Spend your time on events that suit your spaces, not on requests that never could."
         items={venuePoints}
-        image={{ src: "/images/people/organizer-beard-smile.webp", alt: "A venue manager listening to an organizer", position: "60% center" }}
+        image={{ src: "/images/people/venue-hosts-walking.webp", alt: "Two venue managers walking and talking along a colonnade", position: "50% 70%" }}
+        overlayAt="top"
         overlay={
           <ReasonCard
             title="Why This Request Reached You"

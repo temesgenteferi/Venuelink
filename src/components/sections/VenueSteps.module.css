@@ -64,3 +64,9 @@
   .side, .stage { grid-column: 1 / -1; }
   .float { left: var(--space-16); right: var(--space-16); bottom: var(--space-16); }
 }
+
+/* Phones: a portrait stage keeps the face above the floating moment. */
+@media (max-width: 600px) {
+  .stage { aspect-ratio: 4 / 5; }
+  .photo { object-position: 38% center; }
+}

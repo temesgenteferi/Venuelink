@@ -43,7 +43,7 @@ export default function FindAVenuePage() {
         accent="People Who Plan"
         intro="Whether it is a summit, a launch or a team dinner, the hard part is the back and forth. Venuelink keeps it in one place."
         items={organizerPoints}
-        image={{ src: "/images/people/planner-striped-laptop.webp", alt: "A planner smiling while she reviews quotes", position: "45% center" }}
+        image={{ src: "/images/people/planner-laughing.webp", alt: "A planner laughing during a conversation about her event", position: "40% 30%" }}
         overlay={
           <ReasonCard
             title="Your Quotes, Side by Side"
