@@ -48,7 +48,7 @@
 .solid:hover { background: var(--ink-body); }
 
 .outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-.outline:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.outline:hover { background: rgba(127, 130, 150, 0.08); border-color: var(--ink); }
 
 .sm { min-height: 40px; padding-inline: 18px; font-size: 14px; }
 
@@ -57,4 +57,11 @@
 .light:hover { background: var(--white); box-shadow: 0 0 0 4px rgba(249, 249, 249, 0.18); }
 
 .subtle { background: rgba(249, 249, 249, 0.08); color: var(--ink); border-color: rgba(249, 249, 249, 0.14); }
-.subtle:hover { background: rgba(249, 249, 249, 0.2); border-color: rgba(249, 249, 249, 0.4); }
+.subtle:hover { background: rgba(249, 249, 249, 0.12); border-color: rgba(249, 249, 249, 0.32); }
+
+/* Secondary buttons stay quiet: no label roll and no press, only the border and a faint tint,
+   so the primary action next to them keeps the stronger effect. */
+.outline .track, .subtle .track { transition: none; }
+.outline:hover .track, .outline:focus-visible .track,
+.subtle:hover .track, .subtle:focus-visible .track { transform: none; }
+.outline:active, .subtle:active { transform: none; }
