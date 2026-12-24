@@ -1,4 +1,4 @@
-# Serves the static export the same way Cloudflare does (see wrangler.jsonc and public/_redirects).
+# Serves the static export the same way Cloudflare does (clean addresses, the 404 page, and public/_redirects).
 server {
     # All interfaces, on the port the host provides.
     listen 0.0.0.0:${PORT};

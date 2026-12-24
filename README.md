@@ -34,14 +34,14 @@ Then open http://localhost:3000.
 - Venue listings, people and quotes are sample content for layout. Replace them before launch.
 - The event brief form on Assist (`/assist#describe`) sends to the team inbox through Web3Forms. Settings are in `src/lib/forms.ts`.
 
-## Deploy (Cloudflare)
+## Deploy (Cloudflare Pages)
 
-The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and the `venuelink` Worker serves those files (see `wrangler.jsonc`). There is no server.
+The site is a static export: `npm run build` writes plain HTML, CSS and JS to `out/`, and the `venue-link` Pages project serves those files at https://venue-link.pages.dev. There is no server. Every push to `main` deploys. The settings live in the Cloudflare dashboard:
 
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+| Build output directory | `out` |
 | Node version | 20 or newer |
 
 - `public/_redirects` sends the old `/organizers` page to `/venues`. Cloudflare reads it from `out/`.

@@ -1,5 +1,5 @@
 # Container build for hosts that run containers (AletCloud and similar).
-# Cloudflare ignores this file; it builds from wrangler.jsonc instead.
+# Cloudflare Pages ignores this file; it runs `npm run build` and serves out/ itself.
 #
 # 1. Build the static site into out/ with Node.
 # 2. Serve out/ with nginx on the port the host gives in $PORT.
