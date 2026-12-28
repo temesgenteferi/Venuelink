@@ -197,7 +197,8 @@
   .copy, .media { grid-column: 1 / -1; }
   /* The photo grows to fit its panel, keeping a clear margin around it. */
   /* Same height for every point (the tallest panel plus its margins), so nothing below jumps while scrolling. */
-  .media { order: -1; height: 292px; padding: var(--space-24) var(--space-16); }
+  /* The panel sits at the bottom, so short panels leave the face clear. */
+  .media { order: -1; height: 292px; padding: var(--space-24) var(--space-16); align-items: flex-end; }
   .copy { align-self: start; }
   .panel { width: 100%; max-height: none; padding: var(--space-16); }
   .request p { margin: var(--space-8) 0 var(--space-12); font-size: 14px; }

@@ -37,7 +37,7 @@ const sides: Side[] = [
     tab: "Organizers",
     icon: OrganizerIcon,
     cta: { label: "Find a Venue", href: "/venues" },
-    image: { src: "/images/people/guest-phone-evening.webp", alt: "An organizer planning an event on his phone in the evening", position: "62% center" },
+    image: { src: "/images/people/organizer-window-laptop.webp", alt: "An organizer planning an event on his laptop beside a sunny window", position: "78% center" },
     points: [
       {
         title: "Start With What You Know",

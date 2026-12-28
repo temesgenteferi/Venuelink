@@ -26,8 +26,8 @@ export function Testimonial() {
 
         <figure className={styles.media}>
           <Image
-            src="/images/people/planner-sofa-laptop.webp"
-            alt="Clara Lindqvist on a sofa with her laptop, smiling at the camera"
+            src="/images/people/host-camel-vest.webp"
+            alt="Clara Lindqvist smiling during a conversation beside a window"
             fill
             sizes="(max-width: 900px) 100vw, 42vw"
             className={styles.photo}

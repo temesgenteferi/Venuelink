@@ -23,13 +23,15 @@ export function Showcase() {
       </div>
 
       <figure className={`wide ${styles.frame}`}>
-          <Image
-            src="/images/people/planner-check-blazer.webp"
-            alt="An event planner reviewing her shortlist"
-            fill
-            sizes="(max-width: 1440px) 100vw, 1328px"
-            className={styles.photo}
-          />
+          <div className={styles.picture}>
+            <Image
+              src="/images/people/producer-long-table.webp"
+              alt="An event producer at a long table, thinking over his shortlist"
+              fill
+              sizes="(max-width: 1440px) 100vw, 1328px"
+              className={styles.photo}
+            />
+          </div>
           <div className={styles.panel} data-theme="light">
             <div className={styles.panelHead}>
               <div>

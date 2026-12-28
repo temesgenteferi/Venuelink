@@ -22,7 +22,7 @@ export default function ForVenuesPage() {
         accent="Already Fit"
         tail="Your Rooms"
         lede="Assist checks capacity, dates and price range before a request reaches you, and every request arrives with the full brief. Your team decides what to accept."
-        image={{ src: "/images/people/organizer-laptop-coffee.webp", alt: "A venue manager reading a new request on his laptop", position: "60% center" }}
+        image={{ src: "/images/people/venue-manager-walking.webp", alt: "A venue manager reading a new request on her laptop as she walks through the building", position: "center" }}
         moment={<AssistChip float title="Quote Viewed by the Organizer" meta="Main Hall · date held 7 days" />}
       >
         <Button href="#list" variant="light">

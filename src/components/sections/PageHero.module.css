@@ -71,3 +71,8 @@
   .media { aspect-ratio: 4 / 3; }
   .moment { left: var(--space-12); bottom: var(--space-12); width: calc(100% - 24px); animation: none; }
 }
+
+/* Phones: a square photo leaves the face clear above the card. */
+@media (max-width: 560px) {
+  .media { aspect-ratio: 1; }
+}

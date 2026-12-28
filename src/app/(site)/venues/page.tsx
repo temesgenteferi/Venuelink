@@ -25,7 +25,7 @@ export default function FindAVenuePage() {
         lead="Less Searching,"
         accent="More Hosting"
         lede="Browse the rooms on Venuelink, or describe your event once and get a shortlist that fits your date, guests and budget. You stay in charge of every decision."
-        image={{ src: "/images/people/planner-roundtable.webp", alt: "An organizer talking through venue options at a round table", position: "50% center" }}
+        image={{ src: "/images/people/planner-blue-pencil.webp", alt: "An event planner smiling as she talks through venue options with a colleague", position: "100% center" }}
         moment={<QuoteCard date="The Glasshouse, Amsterdam" team="Dinner · 90 seated" status="Date Open" />}
       >
         <Button href="/assist#describe" variant="light">
